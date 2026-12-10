@@ -1,0 +1,109 @@
+/* NakGas page dock, 3 Dec 2026.
+   Bazil: "makesure the navgiation and ui ux", "is following the brand identity iaq inside the brand identity module",
+   "the navigation etc where is it", "this one" (the IAQ Brand Identity Book with its bottom dock).
+   The same dock as the IAQ book (BM Modules/Brand Identity module/clients/IAQ): a name block, the pages as dots grouped
+   by section, previous, the count and next, search, zoom, the pages strip, every page as a grid, the PDF and home.
+   NakGas green in place of IAQ red: flame green for text on the dark dock, the deep button green under white text. Type floor 14 px.
+   The book's own tools (Standard and Premium, alignment grid, type panel) are left out: a deck has no editions. */
+:root{--dk-acc:#0CA66A;--dk-acc-d:#08854C;--dk-bg:rgba(6,10,20,.96);--dk-fd:'Plus Jakarta Sans',Inter,system-ui,sans-serif;--dk-fb:Inter,system-ui,sans-serif}
+
+#ngDock{flex:none;position:relative;z-index:400;display:flex;flex-wrap:wrap;align-items:center;gap:8px;row-gap:8px;padding:9px 16px;background:var(--dk-bg);border-top:1px solid rgba(255,255,255,.09);box-shadow:0 -8px 30px rgba(0,0,0,.18);font-family:var(--dk-fb);color:#fff;user-select:none}
+#ngDock button,#ngDock a{font:inherit;color:inherit}
+#ngDock .dn-name{flex:none;display:flex;flex-direction:column;gap:3px;line-height:1;white-space:nowrap;font-size:14px;font-weight:600;color:rgba(255,255,255,.6)}
+#ngDock .dn-name b{font-family:var(--dk-fd);font-size:15px;font-weight:800;color:var(--dk-acc);letter-spacing:-.01em}
+#ngDock .dn-sep{flex:none;width:1px;height:22px;background:rgba(255,255,255,.12)}
+
+/* pages as dots, grouped by section */
+#ngDots{flex:1 1 420px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px;row-gap:6px;padding:2px 4px}
+.ng-grp{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;background:rgba(255,255,255,.06);border-radius:14px;cursor:default}
+.ng-gl{font-style:normal;font-family:var(--dk-fd);font-size:14px;font-weight:700;color:rgba(255,255,255,.5);margin-right:2px}
+.ng-grp.cur .ng-gl{color:var(--dk-acc)}
+.ng-dot{flex:none;position:relative;width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.24);cursor:pointer;transition:all .28s cubic-bezier(.34,1.45,.5,1)}
+.ng-dot:hover{transform:scale(1.5);background:rgba(12,166,106,.7)}
+.ng-dot .n{display:none}
+.ng-dot.active{width:32px;height:20px;border-radius:99px;background:var(--dk-acc-d);transform:none;box-shadow:0 0 16px -2px rgba(12,166,106,.75)}
+.ng-dot.active .n{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:var(--dk-fd);font-size:14px;font-weight:800;color:#fff}
+.ng-dot:focus-visible,.dk-btn:focus-visible,.dk-pct:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* round buttons, the count, zoom */
+.dk-btn{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:rgba(255,255,255,.78);cursor:pointer;text-decoration:none;transition:background .15s,transform .12s,color .15s}
+.dk-btn:hover{background:rgba(255,255,255,.22);color:#fff;transform:scale(1.08)}
+.dk-btn:active{transform:scale(.93)}
+.dk-btn[disabled]{opacity:.32;cursor:default;transform:none;background:rgba(255,255,255,.1)}
+.dk-btn.on{background:var(--dk-acc);color:#fff}
+.dk-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dk-cnt{flex:none;min-width:68px;text-align:center;font-family:var(--dk-fd);font-size:15px;font-weight:700;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+.dk-cnt b{color:var(--dk-acc);font-weight:800}
+.dk-pct{flex:none;height:34px;min-width:64px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);font-family:var(--dk-fd);font-size:14px;font-weight:700;cursor:pointer}
+.dk-pct:hover{background:var(--dk-acc);border-color:var(--dk-acc);color:#fff}
+
+/* search */
+#ngSearch{position:relative;flex:none;display:flex;align-items:center}
+#ngSearch .ic{position:absolute;left:11px;width:15px;height:15px;fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.9;pointer-events:none}
+#ngSearchIn{width:170px;height:34px;padding:0 30px 0 33px;border:1px solid rgba(255,255,255,.14);border-radius:99px;background:rgba(255,255,255,.05);color:#fff;font-family:var(--dk-fb);font-size:14px;outline:none;transition:width .22s cubic-bezier(.16,1,.3,1),border-color .18s,background .18s}
+#ngSearchIn::placeholder{color:rgba(255,255,255,.45)}
+#ngSearchIn:focus{width:260px;border-color:rgba(12,166,106,.7);background:rgba(255,255,255,.08)}
+#ngSearchIn::-webkit-search-cancel-button{display:none}
+#ngSearchClr{position:absolute;right:8px;width:20px;height:20px;display:none;align-items:center;justify-content:center;border:0;background:none;color:rgba(255,255,255,.55);font-size:14px;cursor:pointer}
+#ngSearch.has #ngSearchClr{display:flex}
+#ngSearchRes{position:fixed;z-index:470;display:none;flex-direction:column;width:440px;max-width:calc(100vw - 24px);max-height:360px;overflow-y:auto;background:rgba(8,12,24,.98);border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 -18px 50px -12px rgba(0,0,0,.7)}
+#ngSearchRes.open{display:flex}
+#ngSearchRes .hd{position:sticky;top:0;padding:10px 14px;background:rgba(8,12,24,.98);border-bottom:1px solid rgba(255,255,255,.09);font-size:14px;color:rgba(255,255,255,.5)}
+#ngSearchRes button{display:flex;align-items:baseline;gap:12px;width:100%;padding:10px 14px;text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:none;color:#fff;cursor:pointer}
+#ngSearchRes button:last-child{border-bottom:0}
+#ngSearchRes button:hover,#ngSearchRes button.sel{background:rgba(12,166,106,.22)}
+#ngSearchRes .n{flex:none;width:28px;font-family:var(--dk-fd);font-size:14px;font-weight:800;color:var(--dk-acc)}
+#ngSearchRes .tx{flex:1;min-width:0}
+#ngSearchRes .t{display:block;font-size:15px;font-weight:600;line-height:1.3}
+#ngSearchRes .s{display:-webkit-box;margin-top:3px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.6);-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ngSearchRes mark{background:none;color:var(--dk-acc);font-weight:700}
+#ngSearchRes .none{padding:16px 14px;font-size:14px;color:rgba(255,255,255,.55)}
+
+/* tooltip */
+#ngTip{position:fixed;z-index:480;max-width:340px;padding:8px 12px;background:rgba(6,10,20,.97);border:1px solid rgba(255,255,255,.12);border-radius:6px;box-shadow:0 12px 34px rgba(0,0,0,.45);font-family:var(--dk-fb);font-size:14px;font-weight:500;color:rgba(255,255,255,.92);white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s}
+#ngTip.on{opacity:1;transform:none}
+#ngTip b{margin-right:10px;font-family:var(--dk-fd);font-weight:800;color:var(--dk-acc)}
+
+/* the pages strip, above the dock */
+#ngStrip{position:absolute;left:0;right:0;bottom:100%;z-index:390;background:rgba(8,12,24,.97);border-top:1px solid rgba(255,255,255,.1);transform:translateY(16px);opacity:0;visibility:hidden;transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .2s,visibility 0s .28s}
+#ngStrip.open{transform:none;opacity:1;visibility:visible;transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .2s}
+.ng-hd{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ng-hd .t{font-family:var(--dk-fd);font-size:15px;font-weight:800;color:#fff}
+.ng-hd .s{flex:1;font-size:14px;color:rgba(255,255,255,.5)}
+.ng-hd button{padding:7px 14px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-family:var(--dk-fb);font-size:14px;font-weight:600;cursor:pointer}
+.ng-hd button:hover{background:rgba(12,166,106,.3);border-color:rgba(12,166,106,.6)}
+#ngStrip .row{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:16px 18px 14px;scrollbar-width:thin;scrollbar-color:rgba(12,166,106,.6) transparent}
+.ng-thumb{flex:none;width:184px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:#fff}
+.ng-fr{position:relative;width:100%;aspect-ratio:1920/1080;overflow:hidden;background:#fff;border:2px solid rgba(255,255,255,.15);border-radius:7px;transition:border-color .15s,box-shadow .18s,transform .18s}
+.ng-thumb:hover .ng-fr{border-color:rgba(12,166,106,.65)}
+.ng-thumb.cur .ng-fr{border-color:var(--dk-acc);box-shadow:0 0 0 2px var(--dk-acc),0 0 18px rgba(12,166,106,.5);transform:translateY(-3px)}
+.ng-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;color:var(--ink,#0B1530);font:400 16px/1.45 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;white-space:normal}
+.ng-cv>.slide{position:absolute!important;left:0!important;top:0!important;margin:0!important;transform:none!important;opacity:1!important;visibility:visible!important;transition:none!important;cursor:default}
+.ng-cv *{animation:none!important;transition:none!important}
+.ng-cap{display:flex;gap:8px;align-items:baseline;margin-top:7px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.7)}
+.ng-cap b{flex:none;font-family:var(--dk-fd);font-weight:800;color:var(--dk-acc)}
+.ng-cap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-thumb.cur .ng-cap span{color:#fff}
+
+/* every page as a grid */
+#ngGrid{position:fixed;inset:0;z-index:490;display:none;flex-direction:column;background:rgba(8,12,22,.98)}
+#ngGrid.open{display:flex}
+#ngGrid .ng-hd{padding:16px 28px;border-bottom:1px solid rgba(255,255,255,.1)}
+#ngGrid .ng-hd .t{font-size:19px}
+#ngGrid .sc{flex:1;overflow-y:auto;padding:24px 28px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;align-content:start;scrollbar-width:thin;scrollbar-color:rgba(12,166,106,.5) transparent}
+#ngGrid .ng-thumb{width:auto}
+.ng-sechead{grid-column:1/-1;margin:10px 0 -8px;font-family:var(--dk-fd);font-size:15px;font-weight:800;color:var(--dk-acc)}
+.ng-sechead span{margin-left:10px;font-family:var(--dk-fb);font-weight:500;color:rgba(255,255,255,.5)}
+
+/* zoomed: the page can be dragged */
+body.ng-zoomed .deck{cursor:grab}
+body.ng-zoomed.ng-drag .deck{cursor:grabbing}
+
+@media (max-width:760px){
+  #ngDock{padding:8px 10px;gap:6px}
+  #ngDock .dn-name,#ngDock .dn-sep{display:none}
+  #ngSearchIn{width:130px}
+  #ngSearchIn:focus{width:180px}
+  .dk-zoom{display:none!important}
+}
+@media print{#ngDock,#ngTip,#ngSearchRes,#ngGrid{display:none!important}}
