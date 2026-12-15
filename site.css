@@ -1166,3 +1166,12 @@ html.live .m-demo{display:none!important}
 .ft-legal p{max-width:100ch}
 .ft-legal span{white-space:nowrap;color:var(--gs-steel)}
 .ft-legal p{font-size:13px;line-height:1.6;color:var(--gs-mist)}
+
+/* Price section, 15 Dec 2026: no empty space. The bill sets the panel's height at its natural spacing; the cylinder fills what is left on the left, and the price-a-kilo card sits at the bottom, level with the Total. */
+@media(min-width:981px){
+  .pricing .anat,.pricing .bill{padding:clamp(20px,2.6vw,30px)}
+  .pricing .bill{align-content:start}
+  .pricing .anat{display:flex;flex-direction:column}
+  .pricing .anat .cyl{flex:1 1 0;height:auto;min-height:280px}
+  .pricing .anat .anat-eq{margin:auto 0 0}
+}

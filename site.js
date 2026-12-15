@@ -161,7 +161,7 @@
 
   /* ---------- the honest bill: pick how many cylinders, every line updates */
   $$('[data-bill]').forEach(function(root){
-    var GAS=26.60,DEL=3.40,DELX=1.50,FEE=3.50,q=1,MAX=4,cur={};
+    var GAS=26.60,DEL=3.40,DELX=3.40,FEE=3.50,q=1,MAX=4,cur={};
     var out=$('output',root),minus=$('[data-q="-1"]',root),plus=$('[data-q="1"]',root);
     function money(v){return 'RM'+v.toFixed(2);}
     function tween(el,to){var from=cur[el.id]||to,t0=performance.now();cur[el.id]=to;if(RM||from===to){el.textContent=money(to);return;}
@@ -170,7 +170,7 @@
       $$('[data-n]',root).forEach(function(s){s.textContent=q;});
       try{W.dispatchEvent(new CustomEvent('gl-qty',{detail:q}));}catch(e){}   /* 21 Oct: the 3D cylinders follow the bill */
       $$('[data-plural]',root).forEach(function(s){s.hidden=(s.getAttribute('data-plural')==='1')!==(q===1);});
-      var del=DEL+DELX*(q-1);   /* Navin, Nov 2026: RM3.40 for the first cylinder, RM1.50 for each extra cylinder to the same address */
+      var del=DEL+DELX*(q-1);   /* Navin, 15 Dec 2026: RM3.40 for each cylinder, extra cylinders included (landed deliveries) */
       tween($('#b-gas'),GAS*q);tween($('#b-tot'),GAS*q+del+FEE);
       /* 10 Dec 2026, client: delivery and the fee as one line (RM6.90 first cylinder, RM1.50 each extra); the older pages keep two */
       if($('#b-chg'))tween($('#b-chg'),del+FEE);

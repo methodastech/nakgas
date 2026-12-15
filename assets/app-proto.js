@@ -61,8 +61,8 @@
   }
 
   /* Navin's amendment, Nov 2026: delivery is RM3.40 for the first cylinder and RM1.50 for each extra cylinder to the same address */
-  function delFee(q) { return 3.4 + 1.5 * Math.max(0, q - 1); }
-  function delNote(q) { return q > 1 ? 'RM3.40 + ' + (q - 1) + ' × RM1.50' : L('One cylinder', 'Satu tong'); }
+  function delFee(q) { return 3.4 * Math.max(1, q); }
+  function delNote(q) { return q > 1 ? q + ' × RM3.40' : L('One cylinder', 'Satu tong'); }
   /* points earned on a delivered order. Sample rule, to confirm with VIN Industries: 1 point for every RM1 paid, rounded; 200 points take RM2.00 off */
   function earn() { return Math.round(bill().tot); }
   function ptsView() { var c = S.c, was = c.got ? c.ptsWas : c.pts - (c.promo === 'pts' ? 200 : 0), got = c.got || earn(); return { was: was, got: got, now: was + got }; }
@@ -78,7 +78,7 @@
       ['c-home', 'Home', 'The usual order, the reorder reminder and one Order button. Phase One reminder: a simple scheduled push from the customer’s own rhythm, about 28 days by default, adjustable. Predictive and smart regulator reminders are Phase Two.'],
       ['c-order', 'Choose the gas', 'Swap or new cylinder, size and quantity. No brand to pick (Navin, Nov 2026). 14 kg is the hero; 12 kg and its price are to confirm; C50 commercial is Phase Two. From 2 cylinders the delivery rule shows under the quantity.'],
       ['c-when', 'Now or scheduled', 'Now goes straight to the order engine. Scheduled picks a day and a three hour slot (sample slots).'],
-      ['c-checkout', 'Checkout', 'The KPDN controlled price is the first line, then the delivery fee (RM3.40 for the first cylinder, RM1.50 for each extra cylinder to the same address), then one platform and processing fee per order (option B, RM3.50, pending the price audit). One promo code or points per order.'],
+      ['c-checkout', 'Checkout', 'The KPDN controlled price is the first line, then the delivery fee (RM3.40 per cylinder), then one platform and processing fee per order (option B, RM3.50, pending the price audit). One promo code or points per order.'],
       ['c-pay', 'Payment', 'FPX, card or e-wallet through one Malaysian gateway, or cash on delivery.'],
       ['c-find', 'Finding a dealer', 'The engine offers the order to the nearest available dealer with stock, who has 45 seconds. A decline or timeout moves it to the next nearest; four in a row go to Admin. In this demo the dealer accepts after about 6 seconds.'],
       ['c-track', 'Tracking', 'Confirmed, dealer assigned, out for delivery, delivered. The dealer’s name and truck plate, never a phone number. Status comes from the driver’s confirmations, not live GPS. Tap the current step to move on.'],
@@ -260,7 +260,7 @@
       /* 16 Nov 2026, Navin: the "2nd cylinder: delivery only +RM1.50" nudge under one cylinder is removed */
       (c.qty === 1
         ? ''
-        : '<div class="fine dl-rule">' + ic('truck', 16) + '<span>' + L('Delivery RM3.40 + ' + (c.qty - 1) + ' × RM1.50 = ' + rm(delFee(c.qty)) + ', all to the same address.', 'Penghantaran RM3.40 + ' + (c.qty - 1) + ' × RM1.50 = ' + rm(delFee(c.qty)) + ', semua ke alamat yang sama.') + '</span></div>');
+        : '<div class="fine dl-rule">' + ic('truck', 16) + '<span>' + L('Delivery ' + c.qty + ' × RM3.40 = ' + rm(delFee(c.qty)) + ', all to the same address.', 'Penghantaran ' + c.qty + ' × RM3.40 = ' + rm(delFee(c.qty)) + ', semua ke alamat yang sama.') + '</span></div>');
     return { b: b, f: '<div class="sum"><span>' + c.qty + ' × LPG 14 kg + ' + L('delivery', 'penghantaran') + '</span><b>' + rm(26.6 * c.qty + delFee(c.qty)) + '</b></div><button class="btn" data-go="c-when">' + L('Continue', 'Teruskan') + '</button>' };
   };
   R['c-when'] = function () {
@@ -285,7 +285,7 @@
           '<button class="ur sub" data-act="promo:pts"><span class="rd' + (c.promo === 'pts' ? ' on' : '') + '"></span><span class="rt"><b>' + L('Use 200 points', 'Guna 200 mata') + '</b><small>' + L('RM2.00 off. You have ' + c.pts + ' points.', 'Potongan RM2.00. Anda ada ' + c.pts + ' mata.') + '</small></span></button>' +
           '<button class="ur sub" data-act="promo:none"><span class="rd' + (c.promo ? '' : ' on') + '"></span><span class="rt"><b>' + L('None', 'Tiada') + '</b></span></button>'
         : '') + '</div>' +
-      '<div class="fine">' + L('The controlled price is set by KPDN. Delivery is RM3.40 for the first cylinder and RM1.50 for each extra cylinder to the same address. This order earns about ' + earn() + ' points once delivered.', 'Harga kawalan ditetapkan oleh KPDN. Penghantaran RM3.40 untuk tong pertama dan RM1.50 untuk setiap tong tambahan ke alamat yang sama. Pesanan ini dapat kira-kira ' + earn() + ' mata selepas dihantar.') + '</div>';
+      '<div class="fine">' + L('The controlled price is set by KPDN. Delivery is RM3.40 per cylinder. This order earns about ' + earn() + ' points once delivered.', 'Harga kawalan ditetapkan oleh KPDN. Penghantaran RM3.40 bagi setiap tong. Pesanan ini dapat kira-kira ' + earn() + ' mata selepas dihantar.') + '</div>';
     return { b: b, f: '<button class="btn" data-go="c-pay">' + L('Continue to payment', 'Teruskan ke pembayaran') + ' · ' + rm(x.tot) + '</button>' };
   };
   R['c-pay'] = function () {
@@ -765,7 +765,7 @@
       '<button class="feeo' + (a.fee === 'a' ? ' on' : '') + '" data-act="fee:a"><span class="rd' + (a.fee === 'a' ? ' on' : '') + '"></span><span><b>Option A: RM3.00</b><small>Gateway, about 66 sen, absorbed. About RM2.34 kept</small></span></button>' +
       '<button class="feeo' + (a.fee === 'b' ? ' on' : '') + '" data-act="fee:b"><span class="rd' + (a.fee === 'b' ? ' on' : '') + '"></span><span><b>Option B: RM3.50</b><small>Platform and processing fee. About 67 sen gateway, about RM2.83 kept</small></span></button>' +
       aChip('low', 'Pending the price audit') + '</div>' +
-      '<div class="pn"><div class="pn-h">Engine and app settings</div><div class="setl"><span>Acceptance window</span><span>45 s</span><span>Declines before Admin</span><span>4 in a row</span><span>Default delivery radius</span><span>5 km</span><span>Delivery, first cylinder</span><span>RM3.40</span><span>Each extra cylinder, same address</span><span>RM1.50</span><span>High-rise tiers</span><span>To confirm</span><span>Reorder reminder default</span><span>28 days</span><span>App languages</span><span>BM, EN</span></div></div>' +
+      '<div class="pn"><div class="pn-h">Engine and app settings</div><div class="setl"><span>Acceptance window</span><span>45 s</span><span>Declines before Admin</span><span>4 in a row</span><span>Default delivery radius</span><span>5 km</span><span>Delivery, first cylinder</span><span>RM3.40</span><span>Each extra cylinder, same address</span><span>RM3.40</span><span>High-rise tiers</span><span>To confirm</span><span>Reorder reminder default</span><span>28 days</span><span>App languages</span><span>BM, EN</span></div></div>' +
       '<div class="pn"><div class="pn-h">Promos and reports</div><div class="setl"><span>GASPERTAMA, RM2.00 off</span><span>412 uses</span><span>Points earned</span><span>1 per RM1 paid</span><span>Points: 200 for RM2.00</span><span>On</span><span>Rule</span><span>One per order</span></div>' +
       '<div class="pn-h" style="margin-top:14px">Export</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ab" data-act="exp:Excel">' + ic('download', 15) + 'Excel</button><button class="ab" data-act="exp:CSV">' + ic('download', 15) + 'CSV</button><button class="ab" data-act="exp:Print">' + ic('print', 15) + 'Print</button></div></div></div>';
     return adm('a-settle', 'Settlements and fees', inner);
