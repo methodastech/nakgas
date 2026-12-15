@@ -112,7 +112,7 @@
       ['a-dash', 'Dashboard', 'Orders today, live, late, escalated, GMV and platform fees, and what needs a person now. Tiles open the detail.'],
       ['a-orders', 'Live orders', 'Every order with its full trail. NG-10488 was declined four times in a row and waits for an admin: assign it from the panel.'],
       ['a-suppliers', 'Suppliers and approvals', 'New dealers from the website form, with their documents, and KPDN licence expiry flags. Approvals here update the supplier map.'],
-      ['a-map', 'Supplier map', 'Static heat map of dealers with radius circles on a stylised Johor Bahru, not to scale. Overlaps read as coverage; gaps show at a glance.'],
+      ['a-map', 'Supplier map', 'Static heat map of dealers with radius circles on a stylised city, not to scale. Overlaps read as coverage; gaps show at a glance.'],
       ['a-settle', 'Settlements and fees', 'Weekly payouts with cash order fees netted, the platform fee setting (pending the price audit), promos and reports.']
     ]
   };
@@ -224,13 +224,13 @@
     var b = hd(L('Delivery address', 'Alamat penghantaran'), 'c-otp') + '<div class="us">' + L('So your dealer finds you on the first try.', 'Supaya pengedar terus jumpa tempat anda.') + '</div>' +
       '<div class="fl"><div class="sg"><button class="' + (hr ? '' : 'on') + '" data-act="addr:landed">' + ic('home', 18) + L('Landed', 'Rumah bertanah') + '</button><button class="' + (hr ? 'on' : '') + '" data-act="addr:high">' + ic('building', 18) + L('High-rise', 'Bangunan tinggi') + '</button></div></div>';
     if (!hr) {
-      b += fld(L('Address', 'Alamat'), '18, Jalan Molek 2/4') + fld(L('Area and postcode', 'Kawasan dan poskod'), 'Taman Molek, 81100 Johor Bahru') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Blue gate, corner house', 'Pagar biru, rumah lot tepi'));
+      b += fld(L('Address', 'Alamat'), '18, Jalan Molek 2/4') + fld(L('Area and postcode', 'Kawasan dan poskod'), 'Taman Molek, 81100') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Blue gate, corner house', 'Pagar biru, rumah lot tepi'));
     } else {
       b += fld(L('Building', 'Bangunan'), 'Pangsapuri Seri Austin, Blok B') + '<div class="two">' + fld('Unit', 'B-12-03') + fld(L('Floor', 'Tingkat'), '12') + '</div>' +
         '<div class="fl"><small>' + L('Lift to the unit', 'Lif ke unit') + '</small><div class="sg"><button class="' + (c.lift ? 'on' : '') + '" data-act="lift:1">' + L('Lift available', 'Ada lif') + '</button><button class="' + (c.lift ? '' : 'on') + '" data-act="lift:0">' + L('Stairs only', 'Tangga sahaja') + '</button></div></div>' +
-        fld(L('Area and postcode', 'Kawasan dan poskod'), 'Mount Austin, 81100 Johor Bahru') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Register at the guard house', 'Daftar di pondok pengawal'));
+        fld(L('Area and postcode', 'Kawasan dan poskod'), 'Mount Austin, 81100') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Register at the guard house', 'Daftar di pondok pengawal'));
     }
-    b += '<div class="uc p0">' + row('pin', L('Location pinned', 'Lokasi ditanda'), (hr ? 'Mount Austin' : 'Taman Molek') + ', Johor Bahru', null, '<span class="sig ok">' + ic('check', 14) + L('Set', 'Siap') + '</span>') + '</div>';
+    b += '<div class="uc p0">' + row('pin', L('Location pinned', 'Lokasi ditanda'), (hr ? 'Mount Austin' : 'Taman Molek'), null, '<span class="sig ok">' + ic('check', 14) + L('Set', 'Siap') + '</span>') + '</div>';
     return { b: b, f: '<button class="btn" data-go="c-home">' + L('Save address', 'Simpan alamat') + '</button>' };
   };
   R['c-home'] = function () {
@@ -534,7 +534,7 @@
   R['d-job'] = function () {
     var d = S.d;
     var b = hd(L('Job', 'Tugasan') + ' NG-10493', 'd-home', '<span class="sig ok">' + L('Accepted ', 'Diterima ') + tm(14, 52) + '</span>') +
-      '<div class="ul">' + L('Deliver to', 'Hantar ke') + '</div><div class="uc"><b class="blk">Siti</b><div>B-12-03, Pangsapuri Seri Austin, Blok B</div><div style="color:var(--gs-steel);font-size:14px">Jalan Austin Perdana 2, Mount Austin, 81100 Johor Bahru</div>' +
+      '<div class="ul">' + L('Deliver to', 'Hantar ke') + '</div><div class="uc"><b class="blk">Siti</b><div>B-12-03, Pangsapuri Seri Austin, Blok B</div><div style="color:var(--gs-steel);font-size:14px">Jalan Austin Perdana 2, Mount Austin, 81100</div>' +
       '<div class="hrn"><span class="sig mute">' + ic('building', 14) + L('High-rise', 'Bangunan tinggi') + '</span><span class="sig mute">' + L('Floor 12', 'Tingkat 12') + '</span><span class="sig mute">' + L('Lift available', 'Ada lif') + '</span></div>' +
       '<div class="nt2">' + ic('file', 18) + '<span>' + L('Customer note: register at the guard house.', 'Nota pelanggan: daftar di pondok pengawal.') + '</span></div></div>' +
       '<div class="ul">' + L('Order', 'Pesanan') + '</div><div class="uc p0">' + row('cyl', 'LPG 14 kg × 1', L('Swap: collect the empty cylinder', 'Tukar tong: ambil tong kosong')) + row('cash', L('Cash on delivery', 'Tunai semasa penghantaran'), L('Collect RM33.50', 'Kutip RM33.50')) + '</div>' +
@@ -650,7 +650,7 @@
         return '<button data-go="' + n[0] + '" class="' + (n[0] === id ? 'on' : '') + '">' + ic(n[1], 18) + n[2] + badge + '</button>';
       }).join('') +
       '<div class="dk-u">' + ic('user', 20) + '<span>Super admin<br><small>Sub-admins see only their scope</small></span></div></aside>' +
-      '<main class="dk-m"><div class="dk-h"><div><div class="tt">' + title + '</div><small>' + fdate(T0, 'en', true, true) + ' · Johor Bahru · sample data</small></div>' + (right || '') + '</div>' + inner + '</main></div></div>';
+      '<main class="dk-m"><div class="dk-h"><div><div class="tt">' + title + '</div><small>' + fdate(T0, 'en', true, true) + ' · sample data</small></div>' + (right || '') + '</div>' + inner + '</main></div></div>';
   }
   function aChip(k, t) { return '<span class="sig ' + k + '">' + t + '</span>'; }
   function barsSVG() {
@@ -670,10 +670,10 @@
     var sup = [[655, 300, 'ok'], [700, 182, 'low'], [225, 335, 'bad'], [265, 160, 'ok'], [415, 290, 'ok'], [560, 398, 'ok'], [605, 96, 'ok'], [770, 392, 'ok']];
     var pend = [[132, 420], [852, 340], [300, 196]];
     var areas = [['Skudai', 250, 128], ['Bukit Indah', 205, 374], ['Medini', 128, 392], ['Tampoi', 418, 268], ['JB city centre', 560, 426], ['Taman Molek', 655, 278], ['Mount Austin', 702, 158], ['Tebrau', 605, 72], ['Permas Jaya', 772, 372], ['Pasir Gudang', 852, 304]];
-    var s = '<svg class="jbmap" viewBox="0 0 900 540" role="img" aria-label="Stylised map of Johor Bahru with dealers and their radius circles, sample data">' +
+    var s = '<svg class="jbmap" viewBox="0 0 900 540" role="img" aria-label="Stylised map with dealers and their radius circles, sample data">' +
       '<rect width="900" height="540" fill="#F7F9FC"/>' +
       '<path d="M0 452C90 440 170 476 260 462S420 418 520 438 690 482 780 452 860 410 900 418V540H0Z" fill="#E3EBFA"/>' +
-      '<path d="M0 514C160 502 300 518 450 508S740 502 900 512V540H0Z" fill="#ECEFF4"/><text x="450" y="532" text-anchor="middle" class="mt">Singapore</text><text x="620" y="486" class="mt">Straits of Johor</text>' +
+      '<path d="M0 514C160 502 300 518 450 508S740 502 900 512V540H0Z" fill="#ECEFF4"/><text x="450" y="532" text-anchor="middle" class="mt">Singapore</text><text x="620" y="486" class="mt">The Straits</text>' +
       '<path d="M250 0C240 120 300 230 282 330S300 420 300 460" stroke="#E3EBFA" stroke-width="7" fill="none"/><path d="M730 0C700 120 760 220 722 330S740 420 735 452" stroke="#E3EBFA" stroke-width="6" fill="none"/>' +
       '<g stroke="#E1E6EE" stroke-width="4" fill="none" stroke-linecap="round"><path d="M330 0C350 120 420 220 470 300S540 400 560 440"/><path d="M40 300C200 302 350 300 470 300S700 290 900 300"/><path d="M560 440C600 330 640 220 700 0"/><path d="M110 440C200 380 300 340 420 300"/></g>';
     var live = sup.filter(function (p) { return p[2] !== 'bad'; }).concat(pend.filter(function (p, i) { return a.appr[i] === 1; }).map(function (p) { return [p[0], p[1], 'ok']; }));
@@ -751,7 +751,7 @@
       '<div class="pn-h" style="margin-top:14px">Key</div><div class="lg"><span><i></i>Approved dealer</span><span><i class="w"></i>Licence expiring soon</span><span><i class="b"></i>Licence expired, no offers</span><span><i class="p"></i>Pending approval</span><span><i class="r"></i>Delivery radius, 5 km</span><span><i class="g"></i>Coverage gap</span></div>' +
       '<div class="pn-h" style="margin-top:14px">Read</div><div style="font-size:13px;color:#4F5B76;line-height:1.5">Darker green where radii overlap: more dealers can take an order there. Approving the pending dealers in Medini and Pasir Gudang closes both gaps.</div>' +
       '<button class="ab" style="margin-top:12px" data-go="a-suppliers">Open approvals</button></div></div>' +
-      '<div style="font-size:12.5px;color:var(--gs-mist)">Stylised Johor Bahru, not to scale and not a map tile. Static in Phase One; a live map for customers is Phase Two.</div>';
+      '<div style="font-size:12.5px;color:var(--gs-mist)">Stylised map, not to scale and not a map tile. Static in Phase One; a live map for customers is Phase Two.</div>';
     return adm('a-map', 'Supplier map', inner);
   };
   R['a-settle'] = function () {

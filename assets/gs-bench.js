@@ -68,7 +68,7 @@
     g += '<button class="hero" data-go="c-splash" aria-label="Open NakGas"><i>' + GSICON + '</i><span>NakGas</span></button>';
     g += '<button data-go="d-login" aria-label="Open the dealer app"><i>' + GSDEALER + '</i><span>NG Dealer</span></button>';
     return '<div class="scr dev"><div class="sb w"><span>9:41</span></div><div class="dev-in">' +
-      '<div class="wdg"><div><div class="t">Johor Bahru</div><div class="d">31°</div><div class="s">Sunny · H:33° L:25°</div></div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="11" fill="#FFD60A"/><g stroke="#FFD60A" stroke-width="3" stroke-linecap="round"><path d="M26 4v6M26 42v6M4 26h6M42 26h6M10.4 10.4l4.3 4.3M37.3 37.3l4.3 4.3M10.4 41.6l4.3-4.3M37.3 14.7l4.3-4.3"/></g></svg></div>' +
+      '<div class="wdg"><div><div class="t">Today</div><div class="d">31°</div><div class="s">Sunny · H:33° L:25°</div></div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="11" fill="#FFD60A"/><g stroke="#FFD60A" stroke-width="3" stroke-linecap="round"><path d="M26 4v6M26 42v6M4 26h6M42 26h6M10.4 10.4l4.3 4.3M37.3 37.3l4.3 4.3M10.4 41.6l4.3-4.3M37.3 14.7l4.3-4.3"/></g></svg></div>' +
       '<div class="ai">' + g + '</div><div class="pgd"><i></i><i></i></div><div class="tip">Tap NakGas to open</div>' +
       '<div class="dock"><div class="ai"><button data-act="toast:na" aria-label="Phone">' + ios('phone') + '</button><button data-act="toast:na" aria-label="Safari">' + ios('safari') + '</button><button data-act="toast:na" aria-label="Messages">' + ios('messages') + '</button><button data-act="toast:na" aria-label="Music">' + ios('music') + '</button></div></div></div></div>';
   }
