@@ -192,7 +192,7 @@
 .rd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.75px solid var(--gs-mist);margin-top:1px;display:flex;align-items:center;justify-content:center}
 .on>.rd,.rd.on{border-color:var(--gs-flame-d)}
 .on>.rd::after,.rd.on::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gs-flame-d)}
-.sz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sz{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .szb{border:1px solid var(--gs-line)!important;border-radius:10px;background:#fff;padding:12px;text-align:left}
 .szb b{display:block;font:700 18px/1.2 var(--gs-display)}
 .szb small{display:block;font-size:12.5px;color:var(--gs-steel);margin-top:2px}
@@ -459,10 +459,10 @@
 .lg i.g{background:none;border:1.5px dashed var(--gs-low);box-shadow:none;width:18px;height:18px}
 .tgl{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 0;font-size:13.5px;font-weight:500}
 .tgl .tg{transform:scale(.8);transform-origin:right center}
-.jbmap{display:block;width:100%;height:auto;border-radius:8px}
-.jbmap .ma{font:600 12.5px/1 Inter,system-ui,sans-serif;fill:var(--gs-steel);paint-order:stroke;stroke:#F7F9FC;stroke-width:4px;stroke-linejoin:round}
-.jbmap .mt{font:500 12px/1 Inter,system-ui,sans-serif;fill:var(--gs-mist)}
-.jbmap .gp{font:600 12px/1 Inter,system-ui,sans-serif;fill:var(--gs-low-text);paint-order:stroke;stroke:#F7F9FC;stroke-width:4px}
+.smap{display:block;width:100%;height:auto;border-radius:8px}
+.smap .ma{font:600 12.5px/1 Inter,system-ui,sans-serif;fill:var(--gs-steel);paint-order:stroke;stroke:#F7F9FC;stroke-width:4px;stroke-linejoin:round}
+.smap .mt{font:500 12px/1 Inter,system-ui,sans-serif;fill:var(--gs-mist)}
+.smap .gp{font:600 12px/1 Inter,system-ui,sans-serif;fill:var(--gs-low-text);paint-order:stroke;stroke:#F7F9FC;stroke-width:4px}
 .setl{display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-size:13.5px}
 .setl>span{padding:8px 0;border-top:1px solid var(--gs-line)}
 .setl>span:nth-child(-n+2){border-top:0}

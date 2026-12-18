@@ -75,8 +75,8 @@
       ['c-lang', 'Language picker', 'Shown once on first open and sets the whole app. The BM / EN switch above does the same, and Settings changes it any time.'],
       ['c-otp', 'Phone and OTP', 'A phone number and a six digit code by SMS. No password.'],
       ['c-address', 'Address', 'Landed or high-rise. High-rise adds the unit, floor and lift, so the dealer knows before setting off. Delivery fee tiers for high-rise are to confirm.'],
-      ['c-home', 'Home', 'The usual order, the reorder reminder and one Order button. Phase One reminder: a simple scheduled push from the customer’s own rhythm, about 28 days by default, adjustable. Predictive and smart regulator reminders are Phase Two.'],
-      ['c-order', 'Choose the gas', 'Swap or new cylinder, size and quantity. No brand to pick (Navin, Nov 2026). 14 kg is the hero; 12 kg and its price are to confirm; C50 commercial is Phase Two. From 2 cylinders the delivery rule shows under the quantity.'],
+      ['c-home', 'Home', 'The usual order, the reorder reminder and one Order button. The reminder is a simple scheduled push from the customer’s own rhythm, about 28 days by default, adjustable.'],
+      ['c-order', 'Choose the gas', 'Swap or new cylinder, size and quantity. No brand to pick (Navin, Nov 2026). 14 kg is the hero; 12 kg and its price are to confirm. From 2 cylinders the delivery rule shows under the quantity.'],
       ['c-when', 'Now or scheduled', 'Now goes straight to the order engine. Scheduled picks a day and a three hour slot (sample slots).'],
       ['c-checkout', 'Checkout', 'The KPDN controlled price is the first line, then the delivery fee (RM3.40 per cylinder), then one platform and processing fee per order (option B, RM3.50, pending the price audit). One promo code or points per order.'],
       ['c-pay', 'Payment', 'FPX, card or e-wallet through one Malaysian gateway, or cash on delivery.'],
@@ -92,8 +92,7 @@
       ['c-receipt', 'Receipt', 'The full receipt with the three lines, the dealer and the payment, saved as a PDF.'],
       ['c-safety', 'Safety tips', 'What to do if you smell gas, and the everyday habits: upright cylinder, regulator off after cooking, open windows. Emergency 999.'],
       ['c-cancel', 'Cancellation rules', 'Free to cancel until the dealer sets off; after that the team handles it. The final rules are to confirm with VIN Industries.'],
-      ['c-privacy', 'Privacy and consent', 'What NakGas keeps and why, consent switches (order updates, offers, location for the pin), and a request to delete the account. PDPA.'],
-      ['c-iot', 'Smart regulator', 'Phase Two teaser, not in Phase One and not priced: a smart regulator reads the gas balance so the reorder can be predicted. Device type and safety questions are open.']
+      ['c-privacy', 'Privacy and consent', 'What NakGas keeps and why, consent switches (order updates, offers, location for the pin), and a request to delete the account. PDPA.']
     ],
     d: [
       ['d-login', 'Login and role', 'Phone and OTP, then the role: shop operator or driver. One app for both. The language switch sits on this screen too.'],
@@ -166,7 +165,7 @@
       (o.f ? '<div class="uf' + (o.t ? ' wt' : '') + '">' + o.f + '</div>' : '') +
       (o.t ? tabbar(o.t) : '') + '</div>';
   }
-  function addrLine() { return S.c.addr === 'high' ? 'B-12-03, Pangsapuri Seri Austin' : '18, Jalan Molek 2/4, Taman Molek'; }
+  function addrLine() { return S.c.addr === 'high' ? 'B-12-03, Pangsapuri Seri Mutiara' : '18, Jalan Damai 2/4, Taman Damai'; }
   function addrMeta() {
     return S.c.addr === 'high'
       ? L('High-rise, floor 12, ', 'Bangunan tinggi, tingkat 12, ') + (S.c.lift ? L('lift', 'ada lif') : L('stairs only', 'tangga sahaja'))
@@ -224,13 +223,13 @@
     var b = hd(L('Delivery address', 'Alamat penghantaran'), 'c-otp') + '<div class="us">' + L('So your dealer finds you on the first try.', 'Supaya pengedar terus jumpa tempat anda.') + '</div>' +
       '<div class="fl"><div class="sg"><button class="' + (hr ? '' : 'on') + '" data-act="addr:landed">' + ic('home', 18) + L('Landed', 'Rumah bertanah') + '</button><button class="' + (hr ? 'on' : '') + '" data-act="addr:high">' + ic('building', 18) + L('High-rise', 'Bangunan tinggi') + '</button></div></div>';
     if (!hr) {
-      b += fld(L('Address', 'Alamat'), '18, Jalan Molek 2/4') + fld(L('Area and postcode', 'Kawasan dan poskod'), 'Taman Molek, 81100') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Blue gate, corner house', 'Pagar biru, rumah lot tepi'));
+      b += fld(L('Address', 'Alamat'), '18, Jalan Damai 2/4') + fld(L('Area and postcode', 'Kawasan dan poskod'), 'Taman Damai, 12345') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Blue gate, corner house', 'Pagar biru, rumah lot tepi'));
     } else {
-      b += fld(L('Building', 'Bangunan'), 'Pangsapuri Seri Austin, Blok B') + '<div class="two">' + fld('Unit', 'B-12-03') + fld(L('Floor', 'Tingkat'), '12') + '</div>' +
+      b += fld(L('Building', 'Bangunan'), 'Pangsapuri Seri Mutiara, Blok B') + '<div class="two">' + fld('Unit', 'B-12-03') + fld(L('Floor', 'Tingkat'), '12') + '</div>' +
         '<div class="fl"><small>' + L('Lift to the unit', 'Lif ke unit') + '</small><div class="sg"><button class="' + (c.lift ? 'on' : '') + '" data-act="lift:1">' + L('Lift available', 'Ada lif') + '</button><button class="' + (c.lift ? '' : 'on') + '" data-act="lift:0">' + L('Stairs only', 'Tangga sahaja') + '</button></div></div>' +
-        fld(L('Area and postcode', 'Kawasan dan poskod'), 'Mount Austin, 81100') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Register at the guard house', 'Daftar di pondok pengawal'));
+        fld(L('Area and postcode', 'Kawasan dan poskod'), 'Taman Mutiara, 12345') + fld(L('Note for the dealer (optional)', 'Nota untuk pengedar (pilihan)'), L('Register at the guard house', 'Daftar di pondok pengawal'));
     }
-    b += '<div class="uc p0">' + row('pin', L('Location pinned', 'Lokasi ditanda'), (hr ? 'Mount Austin' : 'Taman Molek'), null, '<span class="sig ok">' + ic('check', 14) + L('Set', 'Siap') + '</span>') + '</div>';
+    b += '<div class="uc p0">' + row('pin', L('Location pinned', 'Lokasi ditanda'), (hr ? 'Taman Mutiara' : 'Taman Damai'), null, '<span class="sig ok">' + ic('check', 14) + L('Set', 'Siap') + '</span>') + '</div>';
     return { b: b, f: '<button class="btn" data-go="c-home">' + L('Save address', 'Simpan alamat') + '</button>' };
   };
   R['c-home'] = function () {
@@ -254,8 +253,7 @@
       opt('type:new', c.type === 'new', L('New cylinder', 'Tong baru'), L('For a first cylinder. The cylinder price is added at checkout.', 'Untuk tong pertama. Harga tong ditambah semasa bayaran.')) +
       '<div class="ul">' + L('Size', 'Saiz') + '</div><div class="sz">' +
       '<button class="szb on" data-act="nop"><b>14 kg</b><small>' + L('Household', 'Rumah') + '</small></button>' +
-      '<button class="szb" disabled><b>12 kg</b><small>' + L('Coming soon', 'Akan datang') + '</small></button>' +
-      '<button class="szb" disabled><b>C50</b><small>' + L('Phase Two', 'Fasa Dua') + '</small></button></div>' +
+      '<button class="szb" disabled><b>12 kg</b><small>' + L('Coming soon', 'Akan datang') + '</small></button></div>' +
       '<div class="ul">' + L('Quantity', 'Kuantiti') + '</div><div class="uc qty"><div><b>' + c.qty + ' ' + (c.qty > 1 ? L('cylinders', 'tong') : L('cylinder', 'tong')) + '</b><small>RM26.60 ' + L('each, KPDN controlled price', 'setong, harga kawalan KPDN') + '</small></div><div class="stp"><button data-act="qty:-1" aria-label="' + L('Fewer', 'Kurang') + '">' + ic('minus', 20) + '</button><span>' + c.qty + '</span><button data-act="qty:1" aria-label="' + L('More', 'Tambah') + '">' + ic('plus', 20) + '</button></div></div>' +
       /* 16 Nov 2026, Navin: the "2nd cylinder: delivery only +RM1.50" nudge under one cylinder is removed */
       (c.qty === 1
@@ -307,8 +305,8 @@
     var f = S.c.find, b;
     if (f.ph === 'found') {
       b = '<div class="fd"><div class="okc">' + ic('check', 44) + '</div><div class="ut1 c">' + L('Dealer found', 'Pengedar ditemui') + '</div><div class="us c">' +
-        (f.adm ? L('An admin assigned Kedai Gas Seri Molek to your order.', 'Admin telah menetapkan Kedai Gas Seri Molek untuk pesanan anda.') : L('Kedai Gas Seri Molek accepted your order.', 'Kedai Gas Seri Molek telah terima pesanan anda.')) + '</div></div>' +
-        '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Molek</b><small>Rahman Yusof <span class="plate">JQA 4821</span></small></div></div><div class="priv">' + ic('lock', 16) + L('Phone numbers stay private on both sides.', 'Nombor telefon kekal peribadi bagi kedua-dua pihak.') + '</div></div>';
+        (f.adm ? L('An admin assigned Kedai Gas Seri Damai to your order.', 'Admin telah menetapkan Kedai Gas Seri Damai untuk pesanan anda.') : L('Kedai Gas Seri Damai accepted your order.', 'Kedai Gas Seri Damai telah terima pesanan anda.')) + '</div></div>' +
+        '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Damai</b><small>Rahman Yusof <span class="plate">VDA 4821</span></small></div></div><div class="priv">' + ic('lock', 16) + L('Phone numbers stay private on both sides.', 'Nombor telefon kekal peribadi bagi kedua-dua pihak.') + '</div></div>';
       return { b: b, f: '<button class="btn" data-act="track">' + L('Track order', 'Jejak pesanan') + '</button>' };
     }
     var esc = f.ph === 'esc';
@@ -328,10 +326,10 @@
     var head = k >= 3 ? L('Order received. Your dealer is on the way.', 'Pesanan diterima. Abang gas sedang dalam perjalanan.') : L('Dealer assigned. Your cylinder is being prepared.', 'Pengedar ditetapkan. Tong anda sedang disediakan.');
     var b = hd(L('Order status', 'Status pesanan'), 'c-home', '<span class="sig mute">NG-10482</span>') +
       '<div class="head-line">' + head + '</div>' +
-      /* 21 Oct: a static delivery-area card, not live tracking (decision of 28 Sep: no live map for the customer in Phase One) */
-      '<div class="uc p0 trk-map"><img src="assets/app/map-find.webp" alt="" width="900" height="773"><span class="eta"><b>' + L('0.9 km', '0.9 km') + '</b><small>' + L('Kedai Gas Seri Molek to you', 'Kedai Gas Seri Molek ke anda') + '</small></span><span class="osm">© OpenStreetMap</span></div>' +
+      /* 21 Oct: a static delivery-area card, not live tracking (decision of 28 Sep: no live map for the customer) */
+      '<div class="uc p0 trk-map"><img src="assets/app/map-find.webp" alt="" width="900" height="773"><span class="eta"><b>' + L('0.9 km', '0.9 km') + '</b><small>' + L('Kedai Gas Seri Damai to you', 'Kedai Gas Seri Damai ke anda') + '</small></span><span class="osm">© OpenStreetMap</span></div>' +
       '<div class="uc tl">' + st.map(function (s, i) { var n = i + 1, state = n < k ? 'dn' : n === k ? 'cur' : 'pend'; return tli(state, s[0], s[1], n === k + 1 ? 'trk:next' : null); }).join('') + '</div>' +
-      '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Molek</b><small>Rahman Yusof <span class="plate">JQA 4821</span></small></div></div><div class="priv">' + ic('lock', 16) + L('Phone numbers stay private on both sides.', 'Nombor telefon kekal peribadi bagi kedua-dua pihak.') + '</div></div>' +
+      '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Damai</b><small>Rahman Yusof <span class="plate">VDA 4821</span></small></div></div><div class="priv">' + ic('lock', 16) + L('Phone numbers stay private on both sides.', 'Nombor telefon kekal peribadi bagi kedua-dua pihak.') + '</div></div>' +
       '<div class="uc p0">' + row('cyl', 'LPG 14 kg × ' + S.c.qty, rm(x.tot) + ' · ' + payName()) + row('help', L('Help with this order', 'Bantuan untuk pesanan ini'), '', 'c-help') + '</div>';
     return { b: b };
   };
@@ -361,7 +359,7 @@
     var words = ['', L('Poor', 'Teruk'), L('Could be better', 'Kurang baik'), L('Okay', 'Sederhana'), L('Good', 'Baik'), L('Excellent', 'Cemerlang')];
     var tags = [L('On time', 'Tepat masa'), L('Polite', 'Sopan'), L('Careful with the cylinder', 'Cermat dengan tong'), L('Carried it up', 'Bantu angkat ke atas')];
     var b = hd(L('Rate your delivery', 'Nilai penghantaran anda'), 'c-done') +
-      '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Molek</b><small>Rahman Yusof <span class="plate">JQA 4821</span></small></div></div></div>' +
+      '<div class="uc"><div class="dlr">' + ic('truck', 28) + '<div><b>Kedai Gas Seri Damai</b><small>Rahman Yusof <span class="plate">VDA 4821</span></small></div></div></div>' +
       '<div class="stars">' + [1, 2, 3, 4, 5].map(function (i) { return '<button data-act="star:' + i + '" class="' + (i <= c.stars ? 'on' : '') + '" aria-label="' + i + '">' + ic('star', 38) + '</button>'; }).join('') + '</div>' +
       '<div class="rtx c">' + (c.stars ? words[c.stars] : '<span style="color:var(--gs-mist);font-weight:500">' + L('Tap a star', 'Ketik bintang') + '</span>') + '</div>' +
       '<div class="chipg">' + tags.map(function (t, i) { return '<button class="ch' + (c.tags[i] ? ' on' : '') + '" data-act="tag:' + i + '">' + t + '</button>'; }).join('') + '</div>' +
@@ -399,7 +397,6 @@
       '<div class="ur"><span class="ri">' + ic('bell') + '</span><span class="rt"><b>' + L('Reorder reminder', 'Peringatan pesan semula') + '</b><small>' + L('A reminder every ' + c.remind + ' days, from your own rhythm', 'Peringatan setiap ' + c.remind + ' hari, ikut kebiasaan anda') + '</small></span><div class="stp sm"><button data-act="rem:-1" aria-label="' + L('Fewer days', 'Kurang hari') + '">' + ic('minus', 16) + '</button><span>' + c.remind + '</span><button data-act="rem:1" aria-label="' + L('More days', 'Lebih hari') + '">' + ic('plus', 16) + '</button></div></div>' +
       '<div class="ur"><span class="ri">' + ic('orders') + '</span><span class="rt"><b>' + L('Order updates', 'Kemas kini pesanan') + '</b><small>' + L('Push notifications', 'Notifikasi tolak') + '</small></span><button class="tg' + (c.notif ? ' on' : '') + '" data-act="notif" aria-label="' + L('Order updates', 'Kemas kini pesanan') + '"></button></div>' +
       '</div>' +
-      '<div class="ul">' + L('Coming in Phase Two', 'Akan datang dalam Fasa Dua') + '</div><div class="uc p0">' + row('gauge', L('Smart regulator', 'Regulator pintar'), L('Predictive reorder from your real gas balance', 'Pesan semula ramalan daripada baki gas sebenar'), 'c-iot') + '</div>' +
       '<div class="ul">' + L('Help', 'Bantuan') + '</div><div class="uc p0">' +
       row('help', L('Help with an order', 'Bantuan untuk pesanan'), '', 'c-help') +
       row('shield', L('Safety tips', 'Tip keselamatan'), '', 'c-safety') +
@@ -413,7 +410,7 @@
   R['c-help'] = function () {
     var c = S.c, iss = [['clock', L('My gas has not arrived', 'Gas saya belum sampai')], ['cyl', L('Wrong or faulty cylinder', 'Tong salah atau rosak')], ['alert', L('Gas leak or a safety worry', 'Bocor gas atau risau keselamatan')], ['card', L('A payment problem', 'Masalah bayaran')], ['chat', L('Something else', 'Lain-lain')]];
     var b = hd(L('Help', 'Bantuan'), 'c-track') +
-      '<div class="uc p0">' + row('cyl', 'NG-10482 · LPG 14 kg × ' + c.qty, 'Kedai Gas Seri Molek · ' + payName()) + '</div>' +
+      '<div class="uc p0">' + row('cyl', 'NG-10482 · LPG 14 kg × ' + c.qty, 'Kedai Gas Seri Damai · ' + payName()) + '</div>' +
       '<div class="ul">' + L('What happened?', 'Apa yang berlaku?') + '</div>' +
       iss.map(function (x, i) { return opt('help:' + i, c.help === i, ic(x[0], 18) + x[1], ''); }).join('') +
       (c.help === 2 ? '<div class="uc warn">' + ic('alert', 22) + '<div><b>' + L('Safety first', 'Keselamatan dahulu') + '</b><small>' + L('Leave the kitchen, open the windows, light nothing. If it is serious, call 999.', 'Keluar dari dapur, buka tingkap, jangan nyalakan apa-apa. Jika serius, hubungi 999.') + '</small></div></div>' : '') +
@@ -427,7 +424,7 @@
       '<div class="uc rcpt"><div class="rc-top">' + lockup(24) + '<span class="sig ok">' + L('Paid', 'Dibayar') + '</span></div>' +
       '<div class="rc-meta"><div><small>' + L('Order', 'Pesanan') + '</small><b>NG-10482</b></div><div><small>' + L('Date', 'Tarikh') + '</small><b>' + fdate(dAdd(0), null, true) + ', ' + tm(15, 18) + '</b></div></div>' +
       '<div class="rc-meta"><div><small>' + L('Delivered to', 'Dihantar ke') + '</small><b>' + addrLine() + '</b></div></div>' +
-      '<div class="rc-meta"><div><small>' + L('Dealer', 'Pengedar') + '</small><b>Kedai Gas Seri Molek</b><small>' + L('KPDN licence on file', 'Lesen KPDN dalam rekod') + '</small></div></div>' +
+      '<div class="rc-meta"><div><small>' + L('Dealer', 'Pengedar') + '</small><b>Kedai Gas Seri Damai</b><small>' + L('KPDN licence on file', 'Lesen KPDN dalam rekod') + '</small></div></div>' +
       '<div class="rc-lines">' + billLines(true) + kv(L('Paid by', 'Dibayar melalui'), '', payName(), 'm') + kv(L('Points earned', 'Mata diperoleh'), '', '+' + ptsView().got, 'ptv') + '</div>' +
       '<div class="fine">' + L('Sample receipt from the prototype. Tax lines to confirm.', 'Contoh resit daripada prototaip. Baris cukai akan disahkan.') + '</div></div>';
     return { b: b, f: '<button class="btn" data-act="rcpt">' + ic('download', 18) + (S.c.saved ? L('Saved to your phone', 'Disimpan ke telefon anda') : L('Save as PDF', 'Simpan sebagai PDF')) + '</button>' };
@@ -463,19 +460,9 @@
       '<div class="uc p0">' + row('file', L('Privacy policy', 'Dasar privasi'), L('Personal Data Protection Act 2010', 'Akta Perlindungan Data Peribadi 2010'), 'toast:pdpa') + row('trash', L('Delete my account', 'Padam akaun saya'), L('We confirm by SMS before anything is deleted', 'Kami sahkan melalui SMS sebelum apa-apa dipadam'), 'toast:del') + '</div>';
     return { b: b };
   };
-  R['c-iot'] = function () {
-    var p = 23, a0 = Math.PI * 0.75, sweep = Math.PI * 1.5, cx = 120, cy = 112, r = 92;
-    function pt(t) { var a = a0 + sweep * t; return (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); }
-    var arc = function (t) { return 'M' + pt(0) + 'A' + r + ' ' + r + ' 0 ' + (sweep * t > Math.PI ? 1 : 0) + ' 1 ' + pt(t); };
-    var b = hd(L('Smart regulator', 'Regulator pintar'), 'c-profile', '<span class="sig blue">' + L('Phase Two', 'Fasa Dua') + '</span>') +
-      '<div class="gauge"><svg viewBox="0 0 240 190"><path d="' + arc(1) + '" fill="none" stroke="#E2E6EE" stroke-width="14" stroke-linecap="round"/><path d="' + arc(p / 100) + '" fill="none" stroke="#E8890C" stroke-width="14" stroke-linecap="round"/></svg><div class="gv"><b>' + p + '%</b><small>' + L('About 6 days left', 'Kira-kira 6 hari lagi') + '</small></div></div>' +
-      '<div class="us c">' + L('A smart regulator reads the gas balance before the flame changes colour, so your next order is placed before you run out.', 'Regulator pintar membaca baki gas sebelum warna api berubah, supaya pesanan seterusnya dibuat sebelum gas habis.') + '</div>' +
-      '<div class="uc p0">' + row('cpu', L('Fits your cylinder', 'Dipasang pada tong anda'), L('Weight based or regulator based, to be decided', 'Berasaskan berat atau regulator, belum diputuskan')) + row('bell', L('Predictive reorder', 'Pesan semula ramalan'), L('From the real balance, not the calendar', 'Daripada baki sebenar, bukan kalendar')) + '</div>';
-    return { b: b, f: '<button class="btn2" disabled>' + L('Coming in Phase Two', 'Akan datang dalam Fasa Dua') + '</button>' };
-  };
 
   /* ---------- dealer screens */
-  var DRV = [['Rahman Yusof', 'JQA 4821'], ['Kumar Selvam', 'JRT 1907'], ['Lim Wei Jie', 'JVB 3356']];
+  var DRV = [['Rahman Yusof', 'VDA 4821'], ['Kumar Selvam', 'VJT 1907'], ['Lim Wei Jie', 'VKB 3356']];
   var STK = ['PETRONAS 14 kg', 'Petron 14 kg', 'MyGaz 14 kg'];
   R['d-login'] = function () {
     var d = S.d;
@@ -496,14 +483,14 @@
       return { b: b, f: '<button class="btn2" data-act="onb:approve">' + ic('refresh', 18) + L('Check status', 'Semak status') + '</button>' };
     }
     if (d.sub === 2) {
-      b = hd(L('Registration', 'Pendaftaran'), 'd-login') + '<div class="fd"><div class="okc">' + ic('check', 44) + '</div><div class="ut1 c">' + L('Approved', 'Diluluskan') + '</div><div class="us c">' + L('Kedai Gas Seri Molek can now go online and take orders.', 'Kedai Gas Seri Molek kini boleh masuk dalam talian dan terima pesanan.') + '</div></div>' +
+      b = hd(L('Registration', 'Pendaftaran'), 'd-login') + '<div class="fd"><div class="okc">' + ic('check', 44) + '</div><div class="ut1 c">' + L('Approved', 'Diluluskan') + '</div><div class="us c">' + L('Kedai Gas Seri Damai can now go online and take orders.', 'Kedai Gas Seri Damai kini boleh masuk dalam talian dan terima pesanan.') + '</div></div>' +
         '<div class="uc p0">' + row('file', L('KPDN licence', 'Lesen KPDN'), L('Valid to ', 'Sah hingga ') + fdate(new Date(2027, 2, 31), null, false, true), null, '<span class="sig ok">' + L('Verified', 'Disahkan') + '</span>') + '</div>';
       return { b: b, f: '<button class="btn" data-go="d-home">' + L('Start', 'Mula') + '</button>' };
     }
     function ck(t, s) { return row('check', t, s, null, '', 'ok'); }
     b = hd(L('Register as a dealer', 'Daftar sebagai pengedar'), 'd-login') + '<div class="us">' + L('Admin checks every licence before your first order. Dealers pay no commission.', 'Admin semak setiap lesen sebelum pesanan pertama anda. Pengedar tidak dikenakan komisen.') + '</div>' +
       '<div class="uc p0">' +
-      ck(L('Business and SSM', 'Perniagaan dan SSM'), 'Kedai Gas Seri Molek · SSM 202301045678') +
+      ck(L('Business and SSM', 'Perniagaan dan SSM'), 'Kedai Gas Seri Damai · SSM 202301045678') +
       (d.lic ? ck(L('KPDN licence', 'Lesen KPDN'), 'Lesen_KPDN.pdf · ' + L('expires ', 'tamat ') + fdate(new Date(2027, 2, 31), null, false, true))
         : '<button class="ur" data-act="lic"><span class="ri bl">' + ic('upload') + '</span><span class="rt"><b>' + L('Upload your KPDN licence', 'Muat naik lesen KPDN') + '</b><small>' + L('Photo or PDF, with the expiry date', 'Foto atau PDF, dengan tarikh tamat') + '</small></span><span class="rc">' + ic('chevR', 18) + '</span></button>') +
       ck(L('Bank account for payouts', 'Akaun bank untuk bayaran'), 'Maybank · •••• 4821') +
@@ -514,27 +501,27 @@
   };
   R['d-home'] = function () {
     var d = S.d;
-    var b = '<div class="dh-top"><div><small>' + L('Dealer', 'Pengedar') + '</small><b>Kedai Gas Seri Molek</b></div><span class="av sm">KM</span></div>' +
+    var b = '<div class="dh-top"><div><small>' + L('Dealer', 'Pengedar') + '</small><b>Kedai Gas Seri Damai</b></div><span class="av sm">KD</span></div>' +
       '<button class="uc onl' + (d.online ? ' on' : '') + '" data-act="online"><div><div class="ut2">' + (d.online ? L('You are online', 'Anda dalam talian') : L('You are offline', 'Anda luar talian')) + '</div><small>' +
       (d.online ? L('Location shared for nearest orders. Waiting for an order.', 'Lokasi dikongsi untuk pesanan terdekat. Menunggu pesanan.') : L('Go online to receive orders near you. Location is shared only while online.', 'Masuk dalam talian untuk terima pesanan berhampiran. Lokasi dikongsi hanya semasa dalam talian.')) + '</small></div><span class="tg big' + (d.online ? ' on' : '') + '"></span></button>' +
       '<div class="two"><div class="uc st1"><small>' + L('Today’s earnings', 'Pendapatan hari ini') + '</small><b>RM240.00</b><small>' + L('8 deliveries', '8 penghantaran') + '</small></div><div class="uc st1"><small>' + L('Commission', 'Komisen') + '</small><b>RM0.00</b><small>' + L('Gas and delivery are yours', 'Gas dan caj hantar milik anda') + '</small></div></div>' +
       '<div class="ul">' + L('Stock', 'Stok') + '</div><div class="uc p0">' + STK.map(function (s, i) { return row('cyl', s, '', null, '<span class="rv">' + d.stock[i] + '</span>'); }).join('') + '</div>' +
       '<div class="ul">' + L('Active job', 'Tugasan aktif') + '</div>' +
-      (d.acc ? '<div class="uc p0">' + row('truck', 'NG-10493 · Mount Austin', DRV[d.driver][0] + ' · ' + DRV[d.driver][1], 'd-status') + '</div>' : '<div class="fine">' + L('No active job.', 'Tiada tugasan aktif.') + '</div>');
+      (d.acc ? '<div class="uc p0">' + row('truck', 'NG-10493 · Taman Mutiara', DRV[d.driver][0] + ' · ' + DRV[d.driver][1], 'd-status') + '</div>' : '<div class="fine">' + L('No active job.', 'Tiada tugasan aktif.') + '</div>');
     return { b: b, t: 'd-home' };
   };
   R['d-incoming'] = function () {
     var d = S.d;
     var b = '<div class="inc-h"><span class="sig blue">' + L('New order', 'Pesanan baru') + '</span><span>NG-10493</span></div>' + ring(d.t, 45) +
       '<div class="us c">' + L('Accept within 45 seconds, or it goes to the next nearest dealer.', 'Terima dalam 45 saat, atau pesanan pergi ke pengedar terdekat seterusnya.') + '</div>' +
-      '<div class="uc p0">' + row('cyl', 'LPG 14 kg × 1', L('Swap', 'Tukar tong')) + row('pin', 'Mount Austin · 2.4 km', L('High-rise, floor 12, lift', 'Bangunan tinggi, tingkat 12, ada lif')) + row('cash', L('Cash on delivery', 'Tunai semasa penghantaran'), L('Collect RM33.50 at the door', 'Kutip RM33.50 di pintu')) + '</div>' +
+      '<div class="uc p0">' + row('cyl', 'LPG 14 kg × 1', L('Swap', 'Tukar tong')) + row('pin', 'Taman Mutiara · 2.4 km', L('High-rise, floor 12, lift', 'Bangunan tinggi, tingkat 12, ada lif')) + row('cash', L('Cash on delivery', 'Tunai semasa penghantaran'), L('Collect RM33.50 at the door', 'Kutip RM33.50 di pintu')) + '</div>' +
       '<div class="uc earn"><span>' + L('You receive', 'Anda terima') + '</span><b>RM30.00</b><small>RM26.60 ' + L('gas', 'gas') + ' + RM3.40 ' + L('delivery. No commission.', 'penghantaran. Tiada komisen.') + '</small></div>';
     return { b: b, f: '<div class="two"><button class="btn2" data-act="inc:decline">' + L('Decline', 'Tolak') + '</button><button class="btn" data-act="inc:accept">' + L('Accept', 'Terima') + '</button></div>' };
   };
   R['d-job'] = function () {
     var d = S.d;
     var b = hd(L('Job', 'Tugasan') + ' NG-10493', 'd-home', '<span class="sig ok">' + L('Accepted ', 'Diterima ') + tm(14, 52) + '</span>') +
-      '<div class="ul">' + L('Deliver to', 'Hantar ke') + '</div><div class="uc"><b class="blk">Siti</b><div>B-12-03, Pangsapuri Seri Austin, Blok B</div><div style="color:var(--gs-steel);font-size:14px">Jalan Austin Perdana 2, Mount Austin, 81100</div>' +
+      '<div class="ul">' + L('Deliver to', 'Hantar ke') + '</div><div class="uc"><b class="blk">Siti</b><div>B-12-03, Pangsapuri Seri Mutiara, Blok B</div><div style="color:var(--gs-steel);font-size:14px">Jalan Mutiara Perdana 2, Taman Mutiara, 12345</div>' +
       '<div class="hrn"><span class="sig mute">' + ic('building', 14) + L('High-rise', 'Bangunan tinggi') + '</span><span class="sig mute">' + L('Floor 12', 'Tingkat 12') + '</span><span class="sig mute">' + L('Lift available', 'Ada lif') + '</span></div>' +
       '<div class="nt2">' + ic('file', 18) + '<span>' + L('Customer note: register at the guard house.', 'Nota pelanggan: daftar di pondok pengawal.') + '</span></div></div>' +
       '<div class="ul">' + L('Order', 'Pesanan') + '</div><div class="uc p0">' + row('cyl', 'LPG 14 kg × 1', L('Swap: collect the empty cylinder', 'Tukar tong: ambil tong kosong')) + row('cash', L('Cash on delivery', 'Tunai semasa penghantaran'), L('Collect RM33.50', 'Kutip RM33.50')) + '</div>' +
@@ -546,7 +533,7 @@
     var steps = [[L('Accepted', 'Diterima'), tm(14, 52)], [L('Driver assigned', 'Pemandu ditetapkan'), DRV[d.driver][0] + ' · ' + DRV[d.driver][1]], [L('Out for delivery', 'Dalam perjalanan'), tm(14, 55)], [L('Arrived', 'Tiba di lokasi'), d.st >= 4 ? tm(15, 4) : ''], [L('Delivered', 'Telah dihantar'), L('Photo proof required', 'Bukti foto wajib')]];
     var b = hd(L('Job', 'Tugasan') + ' NG-10493', 'd-home') + '<div class="us">' + L('Each step you confirm is the step the customer sees.', 'Setiap langkah yang anda sahkan dilihat oleh pelanggan.') + '</div>' +
       '<div class="uc tl">' + steps.map(function (s, i) { var n = i + 1, state = n < d.st ? 'dn' : n === d.st ? 'cur' : 'pend'; return tli(state, s[0], s[1]); }).join('') + '</div>' +
-      '<div class="uc p0">' + row('pin', 'B-12-03, Pangsapuri Seri Austin', L('Floor 12, lift, register at the guard house', 'Tingkat 12, ada lif, daftar di pondok pengawal'), 'd-job') + '</div>';
+      '<div class="uc p0">' + row('pin', 'B-12-03, Pangsapuri Seri Mutiara', L('Floor 12, lift, register at the guard house', 'Tingkat 12, ada lif, daftar di pondok pengawal'), 'd-job') + '</div>';
     var f = d.st <= 3 ? '<button class="btn" data-act="st:arrive">' + L('Mark arrived', 'Tandakan tiba') + '</button>' : '<button class="btn" data-go="d-photo">' + ic('camera', 20) + L('Take photo proof', 'Ambil bukti foto') + '</button>';
     return { b: b, f: f, t: 'd-status' };
   };
@@ -599,46 +586,46 @@
       (dr ? fld(L('Full name', 'Nama penuh'), 'Mohd Rahim Ismail') + fld(L('Phone number', 'Nombor telefon'), '<span class="pre">+60</span>13-774 2190') +
         '<div class="uc p0">' + row('upload', L('Driving licence photo', 'Foto lesen memandu'), L('Front and back, valid date showing', 'Depan dan belakang, tarikh sah jelas'), null, '<span class="sig ok">' + ic('check', 14) + L('Added', 'Ditambah') + '</span>') + '</div>' +
         '<div class="fine">' + L('The driver logs in with this number and an SMS code.', 'Pemandu log masuk dengan nombor ini dan kod SMS.') + '</div>'
-      : fld(L('Plate number', 'Nombor plat'), 'JUA 6610') + fld(L('Type', 'Jenis'), L('Lorry with a cylinder cage, 1 tonne', 'Lori dengan sangkar tong, 1 tan')) + fld(L('Capacity', 'Muatan'), L('40 cylinders of 14 kg', '40 tong 14 kg'))) +
+      : fld(L('Plate number', 'Nombor plat'), 'VLA 6610') + fld(L('Type', 'Jenis'), L('Lorry with a cylinder cage, 1 tonne', 'Lori dengan sangkar tong, 1 tan')) + fld(L('Capacity', 'Muatan'), L('40 cylinders of 14 kg', '40 tong 14 kg'))) +
       (d.added ? '<div class="uc okm">' + ic('check', 20) + '<span>' + L('Sent to admin. Ready for jobs once the documents are checked.', 'Dihantar kepada admin. Sedia untuk tugasan selepas dokumen disemak.') + '</span></div>' : '');
     return { b: b, f: '<button class="btn" data-act="addfleet">' + (dr ? L('Add driver', 'Tambah pemandu') : L('Add truck', 'Tambah lori')) + '</button>' };
   };
   /* ---------- admin portal (English only) */
   var ORD = [
-    { id: 'NG-10488', area: 'Tampoi', dealer: '', st: 'esc', age: '6 min', dec: 4, pay: 'FPX' },
-    { id: 'NG-10495', area: 'Skudai', dealer: 'Offered to Lim Gas Supply', st: 'search', age: '1 min', dec: 2, pay: 'Card' },
-    { id: 'NG-10493', area: 'Mount Austin', dealer: 'Kedai Gas Seri Molek', st: 'out', age: '14 min', dec: 0, pay: 'Cash' },
-    { id: 'NG-10491', area: 'Taman Molek', dealer: 'Kedai Gas Seri Molek', st: 'assigned', age: '9 min', dec: 1, pay: 'FPX' },
-    { id: 'NG-10486', area: 'Tebrau', dealer: 'Tebrau Gas Trading', st: 'late', age: '52 min', dec: 0, pay: 'E-wallet' },
-    { id: 'NG-10484', area: 'Permas Jaya', dealer: 'Permas Gas', st: 'out', age: '31 min', dec: 0, pay: 'Cash' },
-    { id: 'NG-10482', area: 'Taman Molek', dealer: 'Kedai Gas Seri Molek', st: 'done', age: '37 min', dec: 0, pay: 'FPX' }
+    { id: 'NG-10488', area: 'Taman Kenanga', dealer: '', st: 'esc', age: '6 min', dec: 4, pay: 'FPX' },
+    { id: 'NG-10495', area: 'Taman Cempaka', dealer: 'Offered to Lim Gas Supply', st: 'search', age: '1 min', dec: 2, pay: 'Card' },
+    { id: 'NG-10493', area: 'Taman Mutiara', dealer: 'Kedai Gas Seri Damai', st: 'out', age: '14 min', dec: 0, pay: 'Cash' },
+    { id: 'NG-10491', area: 'Taman Damai', dealer: 'Kedai Gas Seri Damai', st: 'assigned', age: '9 min', dec: 1, pay: 'FPX' },
+    { id: 'NG-10486', area: 'Taman Melur', dealer: 'Melur Gas Trading', st: 'late', age: '52 min', dec: 0, pay: 'E-wallet' },
+    { id: 'NG-10484', area: 'Taman Teratai', dealer: 'Teratai Gas', st: 'out', age: '31 min', dec: 0, pay: 'Cash' },
+    { id: 'NG-10482', area: 'Taman Damai', dealer: 'Kedai Gas Seri Damai', st: 'done', age: '37 min', dec: 0, pay: 'FPX' }
   ];
   var STN = { esc: ['Escalated', 'low'], search: ['Searching', 'blue'], out: ['Out for delivery', 'mute'], assigned: ['Dealer assigned', 'mute'], late: ['Late', 'low'], done: ['Delivered', 'ok'] };
   var TRAIL = {
-    'NG-10488': [['2:49pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Tampoi'], ['2:49pm', 'Offered to Tampoi Gas Centre, 1.2 km: <b>declined</b>', 'w'], ['2:50pm', 'Offered to Kedai Gas Bandar, 3.1 km: <b>no answer in 45 s</b>', 'w'], ['2:51pm', 'Offered to Lim Gas Supply Skudai, 3.8 km: <b>declined</b>', 'w'], ['2:52pm', 'Offered to Kedai Gas Seri Molek, 4.6 km: <b>declined</b>', 'w'], ['2:52pm', '<b>Escalated to Admin after 4 declines in a row</b>', 'w']],
-    'NG-10495': [['2:57pm', 'Placed: 2 × LPG 14 kg, paid by card, Skudai'], ['2:57pm', 'Offered to Kedai Runcit Ah Hock: not approved, skipped'], ['2:57pm', 'Offered to Tampoi Gas Centre, 2.9 km: <b>declined</b>', 'w'], ['2:57pm', 'Offered to Lim Gas Supply Skudai, 3.4 km: waiting, 45 s window']],
-    'NG-10493': [['2:51pm', 'Placed: 1 × LPG 14 kg, cash on delivery, Mount Austin, high-rise floor 12'], ['2:52pm', 'Offered to Kedai Gas Seri Molek, 2.4 km: <b>accepted</b>', 'o'], ['2:53pm', 'Driver Rahman Yusof, truck JQA 4821'], ['2:55pm', 'Out for delivery']],
-    'NG-10491': [['2:56pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Taman Molek'], ['2:56pm', 'Offered to Perniagaan Gas Austin, 1.9 km: <b>no answer in 45 s</b>', 'w'], ['2:57pm', 'Offered to Kedai Gas Seri Molek, 2.2 km: <b>accepted</b>', 'o']],
-    'NG-10486': [['2:13pm', 'Placed: 1 × LPG 14 kg, e-wallet, Tebrau, scheduled 12pm to 3pm'], ['2:14pm', 'Offered to Tebrau Gas Trading, 1.4 km: <b>accepted</b>', 'o'], ['2:20pm', 'Out for delivery'], ['3:00pm', '<b>Late: past the end of the slot</b>', 'w']],
-    'NG-10484': [['2:34pm', 'Placed: 1 × LPG 14 kg, cash on delivery, Permas Jaya'], ['2:34pm', 'Offered to Permas Gas, 0.8 km: <b>accepted</b>', 'o'], ['2:40pm', 'Out for delivery']],
-    'NG-10482': [['2:41pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Taman Molek'], ['2:42pm', 'Offered to Kedai Gas Seri Molek, 2.1 km: <b>accepted</b>', 'o'], ['2:55pm', 'Out for delivery'], ['3:18pm', '<b>Delivered, photo proof received</b>', 'o']]
+    'NG-10488': [['2:49pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Taman Kenanga'], ['2:49pm', 'Offered to Kenanga Gas Centre, 1.2 km: <b>declined</b>', 'w'], ['2:50pm', 'Offered to Kedai Gas Bandar, 3.1 km: <b>no answer in 45 s</b>', 'w'], ['2:51pm', 'Offered to Lim Gas Supply, 3.8 km: <b>declined</b>', 'w'], ['2:52pm', 'Offered to Kedai Gas Seri Damai, 4.6 km: <b>declined</b>', 'w'], ['2:52pm', '<b>Escalated to Admin after 4 declines in a row</b>', 'w']],
+    'NG-10495': [['2:57pm', 'Placed: 2 × LPG 14 kg, paid by card, Taman Cempaka'], ['2:57pm', 'Offered to Kedai Runcit Ah Hock: not approved, skipped'], ['2:57pm', 'Offered to Kenanga Gas Centre, 2.9 km: <b>declined</b>', 'w'], ['2:57pm', 'Offered to Lim Gas Supply, 3.4 km: waiting, 45 s window']],
+    'NG-10493': [['2:51pm', 'Placed: 1 × LPG 14 kg, cash on delivery, Taman Mutiara, high-rise floor 12'], ['2:52pm', 'Offered to Kedai Gas Seri Damai, 2.4 km: <b>accepted</b>', 'o'], ['2:53pm', 'Driver Rahman Yusof, truck VDA 4821'], ['2:55pm', 'Out for delivery']],
+    'NG-10491': [['2:56pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Taman Damai'], ['2:56pm', 'Offered to Perniagaan Gas Mutiara, 1.9 km: <b>no answer in 45 s</b>', 'w'], ['2:57pm', 'Offered to Kedai Gas Seri Damai, 2.2 km: <b>accepted</b>', 'o']],
+    'NG-10486': [['2:13pm', 'Placed: 1 × LPG 14 kg, e-wallet, Taman Melur, scheduled 12pm to 3pm'], ['2:14pm', 'Offered to Melur Gas Trading, 1.4 km: <b>accepted</b>', 'o'], ['2:20pm', 'Out for delivery'], ['3:00pm', '<b>Late: past the end of the slot</b>', 'w']],
+    'NG-10484': [['2:34pm', 'Placed: 1 × LPG 14 kg, cash on delivery, Taman Teratai'], ['2:34pm', 'Offered to Teratai Gas, 0.8 km: <b>accepted</b>', 'o'], ['2:40pm', 'Out for delivery']],
+    'NG-10482': [['2:41pm', 'Placed: 1 × LPG 14 kg, paid by FPX, Taman Damai'], ['2:42pm', 'Offered to Kedai Gas Seri Damai, 2.1 km: <b>accepted</b>', 'o'], ['2:55pm', 'Out for delivery'], ['3:18pm', '<b>Delivered, photo proof received</b>', 'o']]
   };
-  var CAND = [['Tampoi Gas Centre', '1.2 km', 'declined at 2:49pm'], ['Kedai Gas Bandar', '3.1 km', 'no answer at 2:50pm'], ['Lim Gas Supply Skudai', '3.8 km', 'declined at 2:51pm'], ['Kedai Gas Seri Molek', '4.6 km', 'declined at 2:52pm']];
+  var CAND = [['Kenanga Gas Centre', '1.2 km', 'declined at 2:49pm'], ['Kedai Gas Bandar', '3.1 km', 'no answer at 2:50pm'], ['Lim Gas Supply', '3.8 km', 'declined at 2:51pm'], ['Kedai Gas Seri Damai', '4.6 km', 'declined at 2:52pm']];
   var APPR = [
-    { n: 'Gas Medini Utama', a: 'Medini, Iskandar Puteri', s: '2 hours ago', docs: [['ok', 'KPDN licence, expires ' + fdate(new Date(2027, 3, 30), 'en', false, true)], ['ok', 'SSM 202401023456'], ['ok', 'Bank account verified']] },
-    { n: 'Pasir Gudang Gas Trading', a: 'Pasir Gudang', s: 'Yesterday', docs: [['ok', 'KPDN licence, expires ' + fdate(new Date(2027, 1, 15), 'en', false, true)], ['ok', 'SSM 201901038812'], ['low', 'Bank account: name mismatch']] },
-    { n: 'Kedai Runcit Ah Hock', a: 'Skudai', s: '2 days ago', docs: [['bad', 'KPDN licence missing'], ['ok', 'SSM 202201017745'], ['ok', 'Bank account verified']] }
+    { n: 'Gas Seroja Utama', a: 'Taman Seroja', s: '2 hours ago', docs: [['ok', 'KPDN licence, expires ' + fdate(new Date(2027, 3, 30), 'en', false, true)], ['ok', 'SSM 202401023456'], ['ok', 'Bank account verified']] },
+    { n: 'Anggerik Gas Trading', a: 'Taman Anggerik', s: 'Yesterday', docs: [['ok', 'KPDN licence, expires ' + fdate(new Date(2027, 1, 15), 'en', false, true)], ['ok', 'SSM 201901038812'], ['low', 'Bank account: name mismatch']] },
+    { n: 'Kedai Runcit Ah Hock', a: 'Taman Cempaka', s: '2 days ago', docs: [['bad', 'KPDN licence missing'], ['ok', 'SSM 202201017745'], ['ok', 'Bank account verified']] }
   ];
   function supRows() {
     return [
-      ['Kedai Gas Seri Molek', 'Taman Molek', 3, 3, fdate(new Date(2027, 2, 31), 'en', false, true), 'ok', 'Active'],
-      ['Perniagaan Gas Austin', 'Mount Austin', 2, 2, fdate(dAdd(12), 'en', false, true), 'low', 'Expires in 12 days'],
-      ['Gas Indah Enterprise', 'Bukit Indah', 2, 1, fdate(dAdd(-4), 'en', false, true), 'bad', 'Expired 4 days ago'],
-      ['Lim Gas Supply Skudai', 'Skudai', 2, 2, fdate(new Date(2027, 5, 30), 'en', false, true), 'ok', 'Active'],
-      ['Tampoi Gas Centre', 'Tampoi', 3, 2, fdate(new Date(2027, 0, 14), 'en', false, true), 'ok', 'Active'],
-      ['Kedai Gas Bandar', 'JB city centre', 2, 2, fdate(new Date(2027, 8, 2), 'en', false, true), 'ok', 'Active'],
-      ['Tebrau Gas Trading', 'Tebrau', 1, 1, fdate(new Date(2026, 11, 9), 'en', false, true), 'ok', 'Active'],
-      ['Permas Gas', 'Permas Jaya', 2, 2, fdate(new Date(2027, 4, 20), 'en', false, true), 'ok', 'Active']
+      ['Kedai Gas Seri Damai', 'Taman Damai', 3, 3, fdate(new Date(2027, 2, 31), 'en', false, true), 'ok', 'Active'],
+      ['Perniagaan Gas Mutiara', 'Taman Mutiara', 2, 2, fdate(dAdd(12), 'en', false, true), 'low', 'Expires in 12 days'],
+      ['Gas Indah Enterprise', 'Bukit Permai', 2, 1, fdate(dAdd(-4), 'en', false, true), 'bad', 'Expired 4 days ago'],
+      ['Lim Gas Supply', 'Taman Cempaka', 2, 2, fdate(new Date(2027, 5, 30), 'en', false, true), 'ok', 'Active'],
+      ['Kenanga Gas Centre', 'Taman Kenanga', 3, 2, fdate(new Date(2027, 0, 14), 'en', false, true), 'ok', 'Active'],
+      ['Kedai Gas Bandar', 'City centre', 2, 2, fdate(new Date(2027, 8, 2), 'en', false, true), 'ok', 'Active'],
+      ['Melur Gas Trading', 'Taman Melur', 1, 1, fdate(new Date(2026, 11, 9), 'en', false, true), 'ok', 'Active'],
+      ['Teratai Gas', 'Taman Teratai', 2, 2, fdate(new Date(2027, 4, 20), 'en', false, true), 'ok', 'Active']
     ];
   }
   function pendingN() { return S.a.appr.filter(function (x) { return x === 0; }).length; }
@@ -669,11 +656,9 @@
     var a = S.a;
     var sup = [[655, 300, 'ok'], [700, 182, 'low'], [225, 335, 'bad'], [265, 160, 'ok'], [415, 290, 'ok'], [560, 398, 'ok'], [605, 96, 'ok'], [770, 392, 'ok']];
     var pend = [[132, 420], [852, 340], [300, 196]];
-    var areas = [['Skudai', 250, 128], ['Bukit Indah', 205, 374], ['Medini', 128, 392], ['Tampoi', 418, 268], ['JB city centre', 560, 426], ['Taman Molek', 655, 278], ['Mount Austin', 702, 158], ['Tebrau', 605, 72], ['Permas Jaya', 772, 372], ['Pasir Gudang', 852, 304]];
-    var s = '<svg class="jbmap" viewBox="0 0 900 540" role="img" aria-label="Stylised map with dealers and their radius circles, sample data">' +
+    var areas = [['Taman Cempaka', 250, 128], ['Bukit Permai', 205, 374], ['Taman Seroja', 128, 392], ['Taman Kenanga', 418, 268], ['City centre', 560, 426], ['Taman Damai', 655, 278], ['Taman Mutiara', 702, 158], ['Taman Melur', 605, 72], ['Taman Teratai', 772, 372], ['Taman Anggerik', 852, 304]];
+    var s = '<svg class="smap" viewBox="0 0 900 540" role="img" aria-label="Stylised map with dealers and their radius circles, sample data">' +
       '<rect width="900" height="540" fill="#F7F9FC"/>' +
-      '<path d="M0 452C90 440 170 476 260 462S420 418 520 438 690 482 780 452 860 410 900 418V540H0Z" fill="#E3EBFA"/>' +
-      '<path d="M0 514C160 502 300 518 450 508S740 502 900 512V540H0Z" fill="#ECEFF4"/><text x="450" y="532" text-anchor="middle" class="mt">Singapore</text><text x="620" y="486" class="mt">The Straits</text>' +
       '<path d="M250 0C240 120 300 230 282 330S300 420 300 460" stroke="#E3EBFA" stroke-width="7" fill="none"/><path d="M730 0C700 120 760 220 722 330S740 420 735 452" stroke="#E3EBFA" stroke-width="6" fill="none"/>' +
       '<g stroke="#E1E6EE" stroke-width="4" fill="none" stroke-linecap="round"><path d="M330 0C350 120 420 220 470 300S540 400 560 440"/><path d="M40 300C200 302 350 300 470 300S700 290 900 300"/><path d="M560 440C600 330 640 220 700 0"/><path d="M110 440C200 380 300 340 420 300"/></g>';
     var live = sup.filter(function (p) { return p[2] !== 'bad'; }).concat(pend.filter(function (p, i) { return a.appr[i] === 1; }).map(function (p) { return [p[0], p[1], 'ok']; }));
@@ -692,17 +677,17 @@
   R['a-dash'] = function () {
     var a = S.a;
     var k = [['Orders today', '148', '', 'a-orders'], ['Live now', '23', '', 'a-orders'], ['Late', '3', 'low', 'a-orders'], ['Escalated', a.assigned ? '0' : '1', a.assigned ? '' : 'low', 'a-orders'], ['GMV today', 'RM5,648.00', 's', 'a-settle'], ['Platform fees', 'RM518.00', 's', 'a-settle']];
-    var att = (a.assigned ? '<button class="arow" data-go="a-orders"><span class="ic-o">' + ic('check', 20) + '</span><span class="rt"><b>NG-10488 assigned by admin</b><small>Tampoi · to ' + a.assigned + '</small></span>' + ic('chevR', 16) + '</button>'
-      : '<button class="arow" data-act="sel:NG-10488"><span class="ic-w">' + ic('alert', 20) + '</span><span class="rt"><b>NG-10488 escalated after 4 declines</b><small>Tampoi · waiting 6 min for an admin</small></span>' + aChip('low', 'Assign') + '</button>') +
-      '<button class="arow" data-go="a-suppliers"><span class="ic-w">' + ic('file', 20) + '</span><span class="rt"><b>KPDN licence expires in 12 days</b><small>Perniagaan Gas Austin</small></span>' + ic('chevR', 16) + '</button>' +
+    var att = (a.assigned ? '<button class="arow" data-go="a-orders"><span class="ic-o">' + ic('check', 20) + '</span><span class="rt"><b>NG-10488 assigned by admin</b><small>Taman Kenanga · to ' + a.assigned + '</small></span>' + ic('chevR', 16) + '</button>'
+      : '<button class="arow" data-act="sel:NG-10488"><span class="ic-w">' + ic('alert', 20) + '</span><span class="rt"><b>NG-10488 escalated after 4 declines</b><small>Taman Kenanga · waiting 6 min for an admin</small></span>' + aChip('low', 'Assign') + '</button>') +
+      '<button class="arow" data-go="a-suppliers"><span class="ic-w">' + ic('file', 20) + '</span><span class="rt"><b>KPDN licence expires in 12 days</b><small>Perniagaan Gas Mutiara</small></span>' + ic('chevR', 16) + '</button>' +
       '<button class="arow" data-go="a-suppliers"><span class="ic-b">' + ic('file', 20) + '</span><span class="rt"><b>KPDN licence expired</b><small>Gas Indah Enterprise · receives no offers</small></span>' + ic('chevR', 16) + '</button>' +
       (pendingN() ? '<button class="arow" data-go="a-suppliers"><span class="ic-s">' + ic('users', 20) + '</span><span class="rt"><b>' + pendingN() + ' new supplier' + (pendingN() > 1 ? 's' : '') + ' to review</b><small>From the website form</small></span>' + ic('chevR', 16) + '</button>' : '') +
-      '<button class="arow" data-go="a-map"><span class="ic-s">' + ic('map', 20) + '</span><span class="rt"><b>Coverage gaps</b><small>' + (a.appr[0] === 1 && a.appr[1] === 1 ? 'None left on the map' : 'Medini and Pasir Gudang') + '</small></span>' + ic('chevR', 16) + '</button>';
+      '<button class="arow" data-go="a-map"><span class="ic-s">' + ic('map', 20) + '</span><span class="rt"><b>Coverage gaps</b><small>' + (a.appr[0] === 1 && a.appr[1] === 1 ? 'None left on the map' : 'Taman Seroja and Taman Anggerik') + '</small></span>' + ic('chevR', 16) + '</button>';
     var inner = '<div class="kp">' + k.map(function (x) { return '<button class="kt ' + x[2] + '" data-go="' + x[3] + '"><small>' + x[0] + '</small><b class="' + (x[2] === 's' ? 's' : '') + '">' + x[1] + '</b></button>'; }).join('') + '</div>' +
       '<div class="dg"><div class="pn"><div class="pn-h">Orders by hour, today<small>Now: 3pm</small></div>' + barsSVG() + '</div><div class="pn"><div class="pn-h">Needs a person</div>' + att + '</div></div>' +
       '<div class="dg e"><div class="pn"><div class="pn-h">Order engine today</div><div class="setl"><span>Accepted on the first offer</span><span>81%</span><span>Declines</span><span>11</span><span>Timeouts (45 s)</span><span>6</span><span>Escalated to Admin</span><span>' + (a.assigned ? 0 : 1) + '</span></div></div>' +
       '<div class="pn"><div class="pn-h">Payment mix</div><div class="setl"><span>FPX</span><span>52</span><span>Card</span><span>21</span><span>E-wallet</span><span>27</span><span>Cash on delivery</span><span>48</span></div></div>' +
-      '<div class="pn"><div class="pn-h">Busiest dealers</div><div class="setl"><span>Kedai Gas Seri Molek</span><span>21</span><span>Tampoi Gas Centre</span><span>18</span><span>Kedai Gas Bandar</span><span>16</span><span>Permas Gas</span><span>14</span></div></div></div>';
+      '<div class="pn"><div class="pn-h">Busiest dealers</div><div class="setl"><span>Kedai Gas Seri Damai</span><span>21</span><span>Kenanga Gas Centre</span><span>18</span><span>Kedai Gas Bandar</span><span>16</span><span>Teratai Gas</span><span>14</span></div></div></div>';
     return adm('a-dash', 'Dashboard', inner, '<button class="ab" data-act="exp:Daily report">' + ic('download', 16) + 'Export the day</button>');
   };
   R['a-orders'] = function () {
@@ -749,14 +734,14 @@
       '<button class="tgl" data-act="maptg:rad">Radius circles<span class="tg' + (a.rad ? ' on' : '') + '"></span></button>' +
       '<button class="tgl" data-act="maptg:pend">Pending suppliers<span class="tg' + (a.pend ? ' on' : '') + '"></span></button>' +
       '<div class="pn-h" style="margin-top:14px">Key</div><div class="lg"><span><i></i>Approved dealer</span><span><i class="w"></i>Licence expiring soon</span><span><i class="b"></i>Licence expired, no offers</span><span><i class="p"></i>Pending approval</span><span><i class="r"></i>Delivery radius, 5 km</span><span><i class="g"></i>Coverage gap</span></div>' +
-      '<div class="pn-h" style="margin-top:14px">Read</div><div style="font-size:13px;color:#4F5B76;line-height:1.5">Darker green where radii overlap: more dealers can take an order there. Approving the pending dealers in Medini and Pasir Gudang closes both gaps.</div>' +
+      '<div class="pn-h" style="margin-top:14px">Read</div><div style="font-size:13px;color:#4F5B76;line-height:1.5">Darker green where radii overlap: more dealers can take an order there. Approving the pending dealers in Taman Seroja and Taman Anggerik closes both gaps.</div>' +
       '<button class="ab" style="margin-top:12px" data-go="a-suppliers">Open approvals</button></div></div>' +
-      '<div style="font-size:12.5px;color:var(--gs-mist)">Stylised map, not to scale and not a map tile. Static in Phase One; a live map for customers is Phase Two.</div>';
+      '<div style="font-size:12.5px;color:var(--gs-mist)">Stylised map, not to scale and not a map tile.</div>';
     return adm('a-map', 'Supplier map', inner);
   };
   R['a-settle'] = function () {
     var a = S.a;
-    var st = [['Kedai Gas Seri Molek', 40, 'RM1,312.40', 24, 'RM84.00', 'RM1,228.40'], ['Perniagaan Gas Austin', 22, 'RM716.20', 15, 'RM52.50', 'RM663.70'], ['Tampoi Gas Centre', 31, 'RM986.20', 18, 'RM63.00', 'RM923.20'], ['Kedai Gas Bandar', 27, 'RM838.10', 9, 'RM31.50', 'RM806.60']];
+    var st = [['Kedai Gas Seri Damai', 40, 'RM1,312.40', 24, 'RM84.00', 'RM1,228.40'], ['Perniagaan Gas Mutiara', 22, 'RM716.20', 15, 'RM52.50', 'RM663.70'], ['Kenanga Gas Centre', 31, 'RM986.20', 18, 'RM63.00', 'RM923.20'], ['Kedai Gas Bandar', 27, 'RM838.10', 9, 'RM31.50', 'RM806.60']];
     var tb = '<table class="at"><thead><tr><th>Dealer</th><th class="r">Online orders</th><th class="r">Owed: gas + delivery</th><th class="r">Cash orders</th><th class="r">Fees due on cash</th><th class="r">Net payout</th><th>Status</th></tr></thead><tbody>' +
       st.map(function (r, i) { var paid = a.paid || i === 3; return '<tr><td><b>' + r[0] + '</b></td><td class="r">' + r[1] + '</td><td class="r">' + r[2] + '</td><td class="r">' + r[3] + '</td><td class="r">' + MINUS + r[4] + '</td><td class="r"><b>' + r[5] + '</b></td><td>' + aChip(paid ? 'ok' : 'blue', paid ? 'Paid' : 'Ready') + '</td></tr>'; }).join('') + '</tbody></table>';
     var inner = '<div class="pn" style="padding:6px 6px 10px;margin-bottom:12px"><div class="pn-h" style="padding:10px 10px 0">This week’s settlements<small>No commission: dealers keep the gas price and the whole delivery fee</small></div>' + tb +
@@ -846,8 +831,8 @@
   function buildList() {
     if (!OLD) return;
     var L0 = LIST[S.prod];
-    $('#ptList').innerHTML = '<div class="pt-lh">' + PRODN[S.prod] + ' · ' + L0.length + ' screens</div><ol>' + L0.map(function (x, i) { return '<li><button data-scr="' + x[0] + '"><span>' + (i + 1) + '</span>' + x[1] + (x[0] === 'c-iot' ? '<em>Phase Two</em>' : '') + '</button></li>'; }).join('') + '</ol>';
-    $('#ptSel').innerHTML = L0.map(function (x, i) { return '<option value="' + x[0] + '">' + (i + 1) + '. ' + x[1] + (x[0] === 'c-iot' ? ' (Phase Two)' : '') + '</option>'; }).join('');
+    $('#ptList').innerHTML = '<div class="pt-lh">' + PRODN[S.prod] + ' · ' + L0.length + ' screens</div><ol>' + L0.map(function (x, i) { return '<li><button data-scr="' + x[0] + '"><span>' + (i + 1) + '</span>' + x[1] + '</button></li>'; }).join('') + '</ol>';
+    $('#ptSel').innerHTML = L0.map(function (x, i) { return '<option value="' + x[0] + '">' + (i + 1) + '. ' + x[1] + '</option>'; }).join('');
   }
   function syncList() {
     if (!OLD) return;

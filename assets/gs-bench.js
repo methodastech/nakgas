@@ -16,10 +16,10 @@
   function def(o) { SCREENS[o.id] = o; ORDER.push(o.id); }
   def({ id: 'device', n: 'Phone home', d: 'Where every session starts: the iPhone home screen. NakGas sits among the everyday apps, one tap opens it. The dealer app is a second icon on the same phone. The icon is judged next to every other app, so it is the first thing the brand has to get right.', prod: 'p', g: 'start' });
   var LANEOF = { 'c-splash': 'start', 'c-lang': 'start', 'c-otp': 'start', 'c-address': 'start', 'c-home': 'home', 'c-order': 'order', 'c-when': 'order', 'c-checkout': 'order', 'c-pay': 'order',
-    'c-find': 'delivery', 'c-track': 'delivery', 'c-points': 'delivery', 'c-done': 'delivery', 'c-rate': 'delivery', 'c-orders': 'account', 'c-rewards': 'account', 'c-profile': 'account', 'c-iot': 'account',
+    'c-find': 'delivery', 'c-track': 'delivery', 'c-points': 'delivery', 'c-done': 'delivery', 'c-rate': 'delivery', 'c-orders': 'account', 'c-rewards': 'account', 'c-profile': 'account',
     'd-login': 'dealer', 'd-onboard': 'dealer', 'd-home': 'dealer', 'd-incoming': 'dealer', 'd-job': 'dealer', 'd-status': 'dealer', 'd-photo': 'dealer', 'd-cash': 'dealer', 'd-wallet': 'dealer', 'd-fleet': 'dealer',
     'a-dash': 'admin', 'a-orders': 'admin', 'a-suppliers': 'admin', 'a-map': 'admin', 'a-settle': 'admin' };
-  ['c', 'd', 'a'].forEach(function (p) { LIST[p].forEach(function (x, i) { def({ id: x[0], n: x[1], d: x[2], prod: p, i: i, g: LANEOF[x[0]] || 'account', p2: x[0] === 'c-iot' ? 'Phase Two' : '' }); }); });
+  ['c', 'd', 'a'].forEach(function (p) { LIST[p].forEach(function (x, i) { def({ id: x[0], n: x[1], d: x[2], prod: p, i: i, g: LANEOF[x[0]] || 'account' }); }); });
   var N = Object.keys(SCREENS).length;
 
   /* ---------- lanes (chips) and frames (the blocks on the board) */
@@ -43,7 +43,7 @@
     ['home', 'Home', '', 'home', ['c-home']],
     ['order', 'Order', 'two taps', 'order', ['c-order', 'c-when', 'c-checkout', 'c-pay']],
     ['delivery', 'Delivery', '45 seconds, then the road', 'delivery', ['c-find', 'c-track', 'c-points', 'c-done', 'c-rate']],
-    ['account', 'Account', 'tabs', 'account', ['c-orders', 'c-rewards', 'c-profile', 'c-iot']],
+    ['account', 'Account', 'tabs', 'account', ['c-orders', 'c-rewards', 'c-profile']],
     ['dstart', 'Start', 'licence first', 'dealer', ['d-login', 'd-onboard', 'd-home']],
     ['jobs', 'Jobs', 'accept to cash', 'dealer', ['d-incoming', 'd-job', 'd-status', 'd-photo', 'd-cash']],
     ['money', 'Wallet and fleet', '', 'dealer', ['d-wallet', 'd-fleet']],
@@ -53,7 +53,7 @@
      Delivery continues to the right. The dealer app is row 5, the admin portal row 7 with wider nodes. */
   var GP = { device: [0, 2], 'c-splash': [1, 2], 'c-lang': [2, 2], 'c-otp': [3, 2], 'c-address': [4, 2], 'c-home': [5, 2],
     'c-order': [6, 1], 'c-when': [7, 1], 'c-checkout': [8, 1], 'c-pay': [9, 1], 'c-find': [10, 1], 'c-track': [11, 1], 'c-points': [12, 1], 'c-done': [13, 1], 'c-rate': [14, 1],
-    'c-orders': [6, 3], 'c-rewards': [7, 3], 'c-profile': [8, 3], 'c-iot': [9, 3],
+    'c-orders': [6, 3], 'c-rewards': [7, 3], 'c-profile': [8, 3],
     'd-login': [1, 5], 'd-onboard': [2, 5], 'd-home': [3, 5], 'd-incoming': [4, 5], 'd-job': [5, 5], 'd-status': [6, 5], 'd-photo': [7, 5], 'd-cash': [8, 5], 'd-wallet': [9, 5], 'd-fleet': [10, 5],
     'a-dash': [1, 7], 'a-orders': [2.35, 7], 'a-suppliers': [3.7, 7], 'a-map': [5.05, 7], 'a-settle': [6.4, 7] };
 
@@ -87,7 +87,7 @@
     ['d-onboard', 'd-home', 'Submit · approved in admin', 0], ['d-home', 'd-incoming', 'Go online · an order in 3 s', 0], ['d-incoming', 'd-job', 'Accept', 0], ['d-incoming', 'd-home', 'Decline · or 45 s run out', 1],
     ['d-job', 'd-status', 'Start the run', 0], ['d-status', 'd-photo', 'Delivered · take the photo', 0], ['d-photo', 'd-cash', 'Confirm delivery', 0], ['d-cash', 'd-wallet', 'Cash collected · close the job', 0],
     ['a-dash', 'a-orders', 'Escalated · assign', 0], ['a-dash', 'a-suppliers', 'Licence expiry row', 0], ['a-dash', 'a-settle', 'GMV and fees tiles', 0]];
-  var PRI = {}; ['c-home>c-order', 'c-home>c-orders', 'c-home>c-rewards', 'c-home>c-profile', 'c-profile>c-iot', 'd-home>d-status', 'd-home>d-wallet', 'd-home>d-fleet', 'device>c-splash', 'device>d-login', 'a-suppliers>a-map', 'a-orders>a-suppliers', 'c-orders>c-pay'].forEach(function (k) { PRI[k] = 1; });
+  var PRI = {}; ['c-home>c-order', 'c-home>c-orders', 'c-home>c-rewards', 'c-home>c-profile', 'd-home>d-status', 'd-home>d-wallet', 'd-home>d-fleet', 'device>c-splash', 'device>d-login', 'a-suppliers>a-map', 'a-orders>a-suppliers', 'c-orders>c-pay'].forEach(function (k) { PRI[k] = 1; });
   function txt(el) {
     var sp = el.querySelector('.tap'), b = el.querySelector('b'); var t = (sp ? sp.textContent : b ? b.textContent : el.textContent) || el.getAttribute('aria-label') || '';
     t = t.replace(/\s+/g, ' ').trim(); if (t.length > 36) t = t.slice(0, 34).replace(/\s\S*$/, '') + '…'; return t;
@@ -158,7 +158,7 @@
   EL.innerHTML = LBS.join('').replace(/@K@/g, '0');
   NB.innerHTML = nodes.map(function (n, i) {
     var sc = n.sc;
-    return '<div class="node fn' + (n.desk ? ' dkn' : '') + '" role="button" tabindex="0" data-i="' + i + '" data-s="' + n.sid + '" style="left:' + n.x + 'px;top:' + n.top + 'px;--c:' + n.c + ';--d:' + n.d + 's" aria-label="' + sc.n + '"><div class="thumb' + (n.desk ? ' dk' : '') + '"><div class="tin ' + (n.desk ? 'dkt' : 'ph-scr') + '"></div></div><b>' + sc.n + (sc.p2 ? '<em>' + sc.p2 + '</em>' : '') + '</b><small>' + n.gn + '</small></div>';
+    return '<div class="node fn' + (n.desk ? ' dkn' : '') + '" role="button" tabindex="0" data-i="' + i + '" data-s="' + n.sid + '" style="left:' + n.x + 'px;top:' + n.top + 'px;--c:' + n.c + ';--d:' + n.d + 's" aria-label="' + sc.n + '"><div class="thumb' + (n.desk ? ' dk' : '') + '"><div class="tin ' + (n.desk ? 'dkt' : 'ph-scr') + '"></div></div><b>' + sc.n + '</b><small>' + n.gn + '</small></div>';
   }).join('');
   function fill(el, id) { el.innerHTML = html(id); el.classList.toggle('dev', id === 'device'); if (!isDesk(id)) { var r = id === 'device' ? null : R[id](); el.classList.toggle('dark', !!(r && r.dark)); } }
   function thumb(id) { var el = NB.querySelector('[data-s="' + id + '"] .tin'); if (el && SCREENS[id]) fill(el, id); }
@@ -196,7 +196,7 @@
   function paintInfo() {
     var Q = $('#qi'); if (!Q) return; var h0 = Q.offsetHeight; var sc = SCREENS[cur] || {}, id = cur;
     var ins = EDGES.filter(function (e) { return e[1] === id; }).length, outs = EDGES.filter(function (e) { return e[0] === id; }).length;
-    var tag = id === 'device' ? 'The phone' : sc.p2 ? sc.p2 : 'Phase One';
+    var tag = id === 'device' ? 'The phone' : 'Prototype';
     var where = id === 'device' ? 'iPhone 18 Pro' : isDesk(id) ? 'Admin portal · web · English' : (S.prod === 'c' ? 'Customer app' : 'Dealer app') + ' · ' + (S.lang === 'bm' ? 'Bahasa Malaysia' : 'English');
     var demo = (DM[id] || []).map(function (d) { return '<button class="zbtn fit" data-act="' + d[1] + '">' + d[0] + '</button>'; }).join('');
     Q.innerHTML = '<section class="qb qs"><header>' + tile(sc.g, 18) + '<b>' + (sc.n || id) + '</b><span class="qtag">' + tag + '</span></header>' +
@@ -232,7 +232,7 @@
     GAL.innerHTML = GORDER.filter(function (g) { return by[g]; }).map(function (g) {
       var desk = g === 'admin';
       return '<section class="gsec" style="--c:' + LANES[g][1] + '"><header>' + tile(g, 34) + '<div class="gh"><small>' + prodOf(g) + '</small><h2>' + LANES[g][0] + '</h2></div><p>' + (LDESC[g] || '') + '</p><span>' + by[g].length + ' screen' + (by[g].length > 1 ? 's' : '') + '</span></header><div class="ggrid' + (desk ? ' dkg' : '') + '">'
-        + by[g].map(function (id) { var sc = SCREENS[id]; return '<button class="gcard' + (cur === id ? ' cur' : '') + (desk ? ' dk' : '') + '" data-s="' + id + '" style="--c:' + LANES[g][1] + ';--i:' + Math.min(14, by[g].indexOf(id)) + '" aria-label="' + sc.n + '"><div class="gph"><div class="gscr' + (desk ? ' dk' : '') + '"><div class="tin ' + (desk ? 'dkt' : 'ph-scr') + '" data-g="' + id + '"></div></div></div><b>' + sc.n + (sc.p2 ? '<em>' + sc.p2 + '</em>' : '') + '</b><small>' + sc.d + '</small></button>'; }).join('')
+        + by[g].map(function (id) { var sc = SCREENS[id]; return '<button class="gcard' + (cur === id ? ' cur' : '') + (desk ? ' dk' : '') + '" data-s="' + id + '" style="--c:' + LANES[g][1] + ';--i:' + Math.min(14, by[g].indexOf(id)) + '" aria-label="' + sc.n + '"><div class="gph"><div class="gscr' + (desk ? ' dk' : '') + '"><div class="tin ' + (desk ? 'dkt' : 'ph-scr') + '" data-g="' + id + '"></div></div></div><b>' + sc.n + '</b><small>' + sc.d + '</small></button>'; }).join('')
         + '</div></section>'; }).join('');
     $$('.tin', GAL).forEach(function (el) { fill(el, el.dataset.g); });
     GAL.scrollTop = top;
@@ -256,7 +256,7 @@
   function showDetail(n) {
     $$('.sel').forEach(function (l) { l.classList.remove('sel'); }); $$('[data-f="' + n.sid + '"]').forEach(function (l) { l.classList.add('sel'); });
     var sc = n.sc; DET.style.setProperty('--dc', n.c);
-    $('#dK').textContent = n.gn + ' · ' + (sc.id === 'device' ? 'the phone' : sc.p2 ? sc.p2 + ', not priced' : 'Phase One'); $('#dK').style.color = n.c;
+    $('#dK').textContent = n.gn + ' · ' + (sc.id === 'device' ? 'the phone' : 'prototype'); $('#dK').style.color = n.c;
     $('#dT').textContent = sc.n; $('#dP').textContent = sc.d;
     var out = EDGES.filter(function (e) { return e[0] === sc.id; });
     var h = '<div class="h">Press · goes to</div>' + out.map(function (e) { return '<div data-jump="' + e[1] + '"><span>' + e[2] + '</span><i>→</i>' + SCREENS[e[1]].n + '</div>'; }).join('');
@@ -316,7 +316,7 @@
       if (document.body.classList.contains('gal')) { var c = GAL.querySelector('.gcard[data-s="' + id + '"]'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       else if (BY[id]) { showDetail(BY[id]); panTo(BY[id].x, BY[id].y, Math.max(vs, .7)); } }
     function click(sel) { return function () { var b = $(sel); if (b) b.click(); }; }
-    ORDER.forEach(function (id) { var sc = SCREENS[id]; items.push({ g: 'Screens', t: sc.n, h: LANES[sc.g][0] + (sc.p2 ? ' · ' + sc.p2 : ''), ic: LANES[sc.g][2], k: (sc.n + ' ' + LANES[sc.g][0] + ' ' + id + ' ' + sc.d).toLowerCase(), run: function () { openScreen(id); } }); });
+    ORDER.forEach(function (id) { var sc = SCREENS[id]; items.push({ g: 'Screens', t: sc.n, h: LANES[sc.g][0], ic: LANES[sc.g][2], k: (sc.n + ' ' + LANES[sc.g][0] + ' ' + id + ' ' + sc.d).toLowerCase(), run: function () { openScreen(id); } }); });
     [['Customer app', 'c'], ['Dealer app', 'd'], ['Admin portal', 'a']].forEach(function (a) { items.push({ g: 'Product', t: 'Product: ' + a[0], h: 'Switch', ic: 'star', k: ('product ' + a[0]).toLowerCase(), run: click('#segProd [data-p="' + a[1] + '"]') }); });
     [['Bahasa Malaysia', 'bm'], ['English', 'en']].forEach(function (a) { items.push({ g: 'Language', t: 'Language: ' + a[0], h: 'Switch', ic: 'globe', k: ('language bahasa ' + a[0]).toLowerCase(), run: click('#segLang [data-l="' + a[1] + '"]') }); });
     items.push({ g: 'View', t: 'View: Flow', h: 'F', ic: 'share', k: 'view flow board connections', run: click('#segView [data-view="flow"]') }, { g: 'View', t: 'View: Screens', h: 'S', ic: 'map', k: 'view screens gallery grid all', run: click('#segView [data-view="screens"]') }, { g: 'View', t: 'Restart the prototype', h: 'Phone home', ic: 'refresh', k: 'restart reset home begin', run: click('#restart') });

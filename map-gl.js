@@ -1,6 +1,6 @@
 /* NakGas, 21 Oct 2026: the order engine on a real map (Zieel: "realistic map, remove the rings, correct accurate placement of
-   buildings, roads"). MapLibre GL 4.7 with OpenStreetMap data from OpenFreeMap: real Taman Molek streets, street names and 3D
-   building footprints in a night style. The home and six dealers sit on real coordinates snapped to real roads (OSRM, built
+   buildings, roads"). MapLibre GL 4.7 with OpenStreetMap data from OpenFreeMap: real streets and 3D
+   building footprints in a night style, with no street or area names (18 Dec 2026: a sample neighbourhood, no city named). The home and six dealers sit on real coordinates snapped to real roads (OSRM, built
    into tools/map-21oct.json), the route is a real driving route. The nearest dealer gets a 45 second ring and declines, the next
    accepts, the route draws and the lorry drives it home while the camera follows. Drives the step list and the chip like the
    radar did; without WebGL the SVG radar stays. */
@@ -33,13 +33,7 @@
           paint: { 'line-color': '#1E8A62', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 2, 15, 6, 17, 15] } },
         { id: 'bldg', type: 'fill-extrusion', source: 'omt', 'source-layer': 'building', minzoom: 13,
           paint: { 'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6], 0, '#1A2A44', 30, '#26446A', 90, '#3D6B9A'],
-            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .92, 'fill-extrusion-vertical-gradient': true } },
-        { id: 'road-name', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 14.5,
-          layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-letter-spacing': .02 },
-          paint: { 'text-color': '#8FA6C4', 'text-halo-color': NAV, 'text-halo-width': 1.4 } },
-        { id: 'place', type: 'symbol', source: 'omt', 'source-layer': 'place', filter: ['in', 'class', 'suburb', 'neighbourhood', 'quarter'],
-          layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-transform': 'uppercase', 'text-letter-spacing': .08 },
-          paint: { 'text-color': '#7FE3B8', 'text-halo-color': NAV, 'text-halo-width': 1.6, 'text-opacity': .85 } }
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity': .92, 'fill-extrusion-vertical-gradient': true } }
       ] };
     root.classList.add('gl-on', 'map-on');   /* before the map starts, so its box has a size */
     var zf = (box.getBoundingClientRect().width / (box.clientWidth || 1)) || 1;   /* the 2K and 4K page zoom */
