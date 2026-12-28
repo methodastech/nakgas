@@ -179,8 +179,8 @@
     var c = S.c, x = bill();
     return kv(L('LPG 14 kg, KPDN controlled price', 'LPG 14 kg, harga kawalan KPDN'), c.qty + ' × RM26.60 · ' + (c.type === 'swap' ? L('swap', 'tukar tong') : L('new cylinder', 'tong baru')), rm(x.gas)) +
       (c.type === 'new' ? kv(L('Cylinder, new', 'Tong baru'), L('Price set by the dealer', 'Harga ditetapkan pengedar'), L('By dealer', 'Ikut pengedar'), 'm') : '') +
-      kv(L('Delivery fee', 'Caj penghantaran'), delNote(c.qty), rm(x.del)) +
-      kv(L('Platform & processing fee', 'Fi platform & pemprosesan'), L('Once per order', 'Sekali bagi setiap pesanan'), rm(x.fee)) +
+      kv(L('Delivery, labour & service fee', 'Caj penghantaran, upah & perkhidmatan'), delNote(c.qty), rm(x.del)) +
+      kv(L('Platform fee', 'Fi platform'), L('Once per order', 'Sekali bagi setiap pesanan'), rm(x.fee)) +
       (withPromo && c.promo ? kv(c.promo === 'code' ? L('Promo GASPERTAMA', 'Promo GASPERTAMA') : L('200 points used', '200 mata digunakan'), '', MINUS + rm(2)) : '') +
       '<div class="kv tot"><span>' + L('Total', 'Jumlah') + (c.type === 'new' ? '<small>' + L('plus the cylinder', 'tambah harga tong') + '</small>' : '') + '</span><span class="a">' + rm(x.tot) + '</span></div>';
   }
@@ -550,7 +550,7 @@
   R['d-cash'] = function () {
     var d = S.d;
     var b = hd(L('Collect cash', 'Kutip tunai'), 'd-photo') + '<div class="cash-amt"><small>' + L('Collect from the customer', 'Kutip daripada pelanggan') + '</small><b>RM33.50</b></div>' +
-      '<div class="uc bill">' + kv(L('LPG 14 kg, KPDN controlled price', 'LPG 14 kg, harga kawalan KPDN'), '', 'RM26.60') + kv(L('Delivery fee', 'Caj penghantaran'), '', 'RM3.40') + kv(L('Platform & processing fee', 'Fi platform & pemprosesan'), '', 'RM3.50') + '<div class="kv tot"><span>' + L('Total', 'Jumlah') + '</span><span class="a">RM33.50</span></div></div>' +
+      '<div class="uc bill">' + kv(L('LPG 14 kg, KPDN controlled price', 'LPG 14 kg, harga kawalan KPDN'), '', 'RM26.60') + kv(L('Delivery, labour & service fee', 'Caj penghantaran, upah & perkhidmatan'), '', 'RM3.40') + kv(L('Platform fee', 'Fi platform'), '', 'RM3.50') + '<div class="kv tot"><span>' + L('Total', 'Jumlah') + '</span><span class="a">RM33.50</span></div></div>' +
       '<div class="fine">' + L('RM30.00 is yours. The RM3.50 fee is settled against your wallet.', 'RM30.00 milik anda. Fi RM3.50 diselaraskan melalui dompet anda.') + '</div>' +
       '<button class="ckr' + (d.cash ? ' on' : '') + '" data-act="cashck"><span class="ck">' + ic('check', 16) + '</span>' + L('I have collected RM33.50 in cash', 'Saya telah terima RM33.50 tunai') + '</button>';
     return { b: b, f: '<button class="btn' + (d.cash ? '' : ' off') + '" data-act="cash">' + L('Mark cash collected', 'Tandakan tunai diterima') + '</button>' };
