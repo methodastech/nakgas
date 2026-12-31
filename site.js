@@ -201,6 +201,7 @@
   var LIVE=FM?FM==='live':(location.protocol!=='file:'&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\]|.+\.localhost$|.+\.local$|.+\.test$)/.test(location.hostname));
   if(LIVE)R.classList.add('live');
   $$('form[data-form]').forEach(function(f){
+    if(f.hasAttribute('data-api'))return; /* 31 Dec 2026: the dealer form sends to the NakGas API; dealer-form.js handles it */
     f.setAttribute('novalidate','');
     $$('.file input',f).forEach(function(inp){inp.addEventListener('change',function(){var s=$('span[data-file]',inp.closest('.file'));if(s&&inp.files&&inp.files[0])s.textContent=inp.files[0].name;});});
     function bad(el,on){var w=el.closest('.field')||el.closest('.check');if(w)w.classList.toggle('bad',on);}

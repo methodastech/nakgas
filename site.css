@@ -1175,3 +1175,8 @@ html.live .m-demo{display:none!important}
   .pricing .anat .cyl{flex:1 1 0;height:auto;min-height:280px}
   .pricing .anat .anat-eq{margin:auto 0 0}
 }
+
+/* 31 Dec 2026: the request shown when a dealer opens a correction link from NakGas */
+.form .fupdate{background:#FFF7E6;border:1px solid #F5C26B;border-radius:12px;padding:12px 14px;margin:4px 0 8px}
+.form .fupdate[hidden],.form [data-ref][hidden],.form [data-update-file][hidden]{display:none!important}
+.field .err[data-err=licence]{margin-top:6px}
