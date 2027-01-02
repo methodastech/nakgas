@@ -196,6 +196,8 @@
      contact forms send in the background to formsubmit.co/ajax and wait for its "success"; the dealer form (licence upload,
      data-native) is a normal post that FormSubmit sends back to this page with ?sent=borang. A failed send shows the error
      line, never a false "received".
+     2 Jan 2027: FormSubmit went offline (about 30 Dec). The waitlist and contact forms now send JSON to the NakGas API
+     (api.nakgas.com/public/v1/...), which emails the team and answers 200 only once the email was accepted.
      ?forms=demo or ?forms=live forces a mode for testing. */
   var FM=(location.search.match(/[?&]forms=(demo|live)/)||[])[1];
   var LIVE=FM?FM==='live':(location.protocol!=='file:'&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\]|.+\.localhost$|.+\.local$|.+\.test$)/.test(location.hostname));
@@ -222,10 +224,10 @@
       if(!R.classList.contains('live')){done();return;}
       var btn=$('button[type=submit]',f),fail=$('.ffail',f),fd=new FormData(f),multi=/multipart/.test(f.getAttribute('enctype')||'');
       if(fail)fail.hidden=true;if(btn)btn.disabled=true;
-      var act=f.getAttribute('action')||'/',fs=/formsubmit\.co\/ajax\//.test(act);
+      var act=f.getAttribute('action')||'/',fs=/formsubmit\.co\/ajax\//.test(act),api=/\/public\/v1\//.test(act);
       if(f.hasAttribute('data-native')){var nx=$('input[name=_next]',f);if(nx)nx.value=location.origin+location.pathname+'?sent='+f.id+'#'+f.id;HTMLFormElement.prototype.submit.call(f);return;}
       var obj={};fd.forEach(function(v,k){obj[k]=v;});
-      fetch(act,fs?{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(obj)}:multi?{method:'POST',body:fd}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
+      fetch(act,fs||api?{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(obj)}:multi?{method:'POST',body:fd}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()})
         .then(function(r){if(!r.ok)throw new Error(r.status);return fs?r.json():null;})
         .then(function(j){if(fs&&!(j&&String(j.success)==='true'))throw new Error('not sent');done();})
         .catch(function(){if(fail){fail.hidden=false;fail.focus&&fail.setAttribute('tabindex','-1');}})

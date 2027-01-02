@@ -26,19 +26,16 @@ HOW TO UPLOAD
   on other hosts set the same headers in the server config if you need them.
 
 FORMS
-  The three forms send through FormSubmit (formsubmit.co) to navindranr@nakgas.com, on any host:
-  the waitlist form (muat-turun.html: name, phone, area, optional email, consent), the contact form
-  (hubungi.html) and the dealer form (pengedar.html, with the licence upload).
-  1. After upload, send one test entry from the live site. FormSubmit emails navindranr@nakgas.com a
-     confirmation link: click it once. Until then the waitlist and contact forms show their error line.
-  2. Optional: FormSubmit's confirmation email also gives a random-string address. Put it in place of the
-     email in each form's action attribute so the address is not in the page code.
-  The waitlist and contact forms send in the background (formsubmit.co/ajax/...) and stay on the page.
-  The dealer form is a normal post because of the file upload: FormSubmit shows its spam check, then
-  returns to pengedar.html and shows the "received" message.
-  Each email arrives as a table with the subject "NakGas waitlist: new sign-up", "NakGas website: new
-  message" or "NakGas: new dealer sign-up". The hidden _honey field catches spam bots.
-  On localhost the forms run in sample mode and send nothing.
+  Since 2 Jan 2027 all three forms send to the NakGas API (https://api.nakgas.com), not FormSubmit, which
+  went offline at the end of December 2026. Nobody has to confirm anything by email.
+  - Dealer form (pengedar.html, with the licence upload): saved in the admin portal (admin.nakgas.com,
+    Suppliers) for review, then the API emails a short notice with a link to the portal. dealer-form.js.
+  - Waitlist (muat-turun.html) and contact (hubungi.html): the API emails the details to the team. Replying
+    to a contact email goes straight to the person who wrote. Nothing is stored for these two.
+  The emails go out from the mailbox set on the API (SMTP_* settings, password in Key Vault) to the
+  addresses in DEALER_ALERT_TO and FORMS_ALERT_TO. Changing who gets them is an API setting, not a website change.
+  The API only answers forms sent from www.nakgas.com and nakgas.com. A failed send shows the form's error line,
+  never a false "received". On a local preview the forms are only checked and nothing is sent.
 
 SEARCH ENGINES
   Open to search engines (10 Dec 2026): robots.txt allows every crawler and _headers no longer sends noindex.
